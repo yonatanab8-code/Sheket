@@ -2,23 +2,23 @@
 
 > Sheket ("שקט", Hebrew for "quiet") is a free Hebrew web app that builds a personal travel packing list. Users pick a destination, dates, trip style and travelers, and get item quantities per traveler based on the weather. Slogan: "חופשה בראש שקט" (a vacation with peace of mind). No sign-up; lists are stored only in the browser.
 
-- Site: https://getsheket.web.app/
+- Site: https://sheket-9a9a.web.app/
 - Language: Hebrew (Israel)
 - Price: free
 
 ## Pages
 
-- [Sheket – packing list app](https://getsheket.web.app/): build a packing list in 3 minutes, 5 steps
-- [How Sheket works](https://getsheket.web.app/about/): inputs, weather source (Open-Meteo forecast up to 16 days, seasonal averages beyond), quantity rules
+- [Sheket – packing list app](https://sheket-9a9a.web.app/): build a packing list in 3 minutes, 5 steps
+- [How Sheket works](https://sheket-9a9a.web.app/about/): inputs, weather source (Open-Meteo forecast up to 16 days, seasonal averages beyond), quantity rules
 
 ## Packing guides (Hebrew)
 
-- [מה לארוז לחופשה – רשימת אריזה מלאה](https://getsheket.web.app/guides/what-to-pack/): רשימת אריזה מלאה לחופשה ולטיול: בגדים, נעליים, מסמכים, טיפוח ואלקטרוניקה – כמה לארוז מכל דבר לפי מספר הימים ומזג האוויר.
-- [רשימת אריזה לטיסה ותיק יד](https://getsheket.web.app/guides/flight-packing-list/): מה לשים בתיק היד לטיסה ומה במזוודה: נוזלים עד 100 מ״ל, תרופות, מטענים, מסמכים ומה אסור לשכוח לפני שיוצאים לשדה התעופה.
-- [מה לארוז לאילת](https://getsheket.web.app/guides/eilat-packing-list/): רשימת אריזה לאילת: בגדי ים, נעלי מים לחוף, קרם הגנה וציוד לחום – מה לקחת לסופ״ש באילת בקיץ ובחורף.
-- [רשימת ציוד לסקי – מה לארוז לחופשת סקי](https://getsheket.web.app/guides/ski-packing-list/): רשימת ציוד לסקי: ביגוד תרמי, מעיל ומכנסי סקי, כפפות, משקפי סקי וכל מה שצריך לארוז לחופשת סקי באירופה.
-- [מה לארוז לתאילנד](https://getsheket.web.app/guides/thailand-packing-list/): רשימת אריזה לתאילנד: בגדים קלים לחום ולגשם, לבוש מתאים למקדשים, דוחה יתושים ומתאם חשמל – מה לקחת לטיול בתאילנד.
-- [מה לקחת למסיבת טבע – רשימת ציוד](https://getsheket.web.app/guides/nature-party-packing-list/): רשימת ציוד למסיבת טבע ופסטיבל: אוהל, שק שינה, פנס ראש, מים, מטען נייד גדול וג׳קט ללילה – כל מה שצריך לקחת לשטח.
-- [מה לקחת לצימר](https://getsheket.web.app/guides/zimmer-packing-list/): רשימת אריזה לצימר: בגד ים לג׳קוזי, חלוק, נעלי בית, אוכל לבוקר ובגדים חמים לערב – מה לקחת לסופ״ש בצימר בצפון.
-- [מה לארוז לטיול עם תינוק](https://getsheket.web.app/guides/baby-travel-packing-list/): רשימת אריזה לטיול עם תינוק: כמה חיתולים לקחת, בגדי גוף, ציוד האכלה, עגלה ומה לשים בתיק היד בטיסה עם תינוק.
-- [צ׳קליסט תכנון חופשה – מה לעשות לפני שטסים](https://getsheket.web.app/guides/trip-planning-checklist/): צ׳קליסט לתכנון חופשה: מתי לבדוק דרכון, ביטוח, ויזה, צ׳ק־אין ומזג אוויר, ומה לסדר בבית לפני שיוצאים לטיול.
+- [מה לארוז לחופשה – רשימת אריזה מלאה](https://sheket-9a9a.web.app/guides/what-to-pack/): רשימת אריזה מלאה לחופשה ולטיול: בגדים, נעליים, מסמכים, טיפוח ואלקטרוניקה – כמה לארוז מכל דבר לפי מספר הימים ומזג האוויר.
+- [רשימת אריזה לטיסה ותיק יד](https://sheket-9a9a.web.app/guides/flight-packing-list/): מה לשים בתיק היד לטיסה ומה במזוודה: נוזלים עד 100 מ״ל, תרופות, מטענים, מסמכים ומה אסור לשכוח לפני שיוצאים לשדה התעופה.
+- [מה לארוז לאילת](https://sheket-9a9a.web.app/guides/eilat-packing-list/): רשימת אריזה לאילת: בגדי ים, נעלי מים לחוף, קרם הגנה וציוד לחום – מה לקחת לסופ״ש באילת בקיץ ובחורף.
+- [רשימת ציוד לסקי – מה לארוז לחופשת סקי](https://sheket-9a9a.web.app/guides/ski-packing-list/): רשימת ציוד לסקי: ביגוד תרמי, מעיל ומכנסי סקי, כפפות, משקפי סקי וכל מה שצריך לארוז לחופשת סקי באירופה.
+- [מה לארוז לתאילנד](https://sheket-9a9a.web.app/guides/thailand-packing-list/): רשימת אריזה לתאילנד: בגדים קלים לחום ולגשם, לבוש מתאים למקדשים, דוחה יתושים ומתאם חשמל – מה לקחת לטיול בתאילנד.
+- [מה לקחת למסיבת טבע – רשימת ציוד](https://sheket-9a9a.web.app/guides/nature-party-packing-list/): רשימת ציוד למסיבת טבע ופסטיבל: אוהל, שק שינה, פנס ראש, מים, מטען נייד גדול וג׳קט ללילה – כל מה שצריך לקחת לשטח.
+- [מה לקחת לצימר](https://sheket-9a9a.web.app/guides/zimmer-packing-list/): רשימת אריזה לצימר: בגד ים לג׳קוזי, חלוק, נעלי בית, אוכל לבוקר ובגדים חמים לערב – מה לקחת לסופ״ש בצימר בצפון.
+- [מה לארוז לטיול עם תינוק](https://sheket-9a9a.web.app/guides/baby-travel-packing-list/): רשימת אריזה לטיול עם תינוק: כמה חיתולים לקחת, בגדי גוף, ציוד האכלה, עגלה ומה לשים בתיק היד בטיסה עם תינוק.
+- [צ׳קליסט תכנון חופשה – מה לעשות לפני שטסים](https://sheket-9a9a.web.app/guides/trip-planning-checklist/): צ׳קליסט לתכנון חופשה: מתי לבדוק דרכון, ביטוח, ויזה, צ׳ק־אין ומזג אוויר, ומה לסדר בבית לפני שיוצאים לטיול.

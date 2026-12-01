@@ -40,4 +40,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://getsheket.web.app/sitemap.xml
+Sitemap: https://sheket-9a9a.web.app/sitemap.xml
