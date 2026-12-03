@@ -39,7 +39,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /social/
 
 Sitemap: https://sheket-9a9a.web.app/sitemap.xml
-
-Disallow: /social/
