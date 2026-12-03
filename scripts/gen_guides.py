@@ -85,6 +85,7 @@ def page(g, related):
 <div class="rel"><h2>עוד מדריכים</h2><ul>{rel}</ul></div>
 </main>
 {footer}
+<script src="/stats.js" defer></script>
 </body>
 </html>
 '''
