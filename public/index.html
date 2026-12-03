@@ -217,6 +217,13 @@ details.prefs summary{cursor:pointer;color:var(--g);font-weight:700;font-size:14
 .thbtn{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--gd);display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.case *,.veh,.case2 .fall,.hplane{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.tutl{display:inline-flex;align-items:center;gap:7px;margin-top:6px;padding:4px 0;border:0;background:none;color:var(--g);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+[data-theme=dark] .tutl{color:#E9C987}
+.tutov{position:fixed;inset:0;z-index:1000;background:rgba(5,10,7,.82);display:flex;align-items:center;justify-content:center;padding:16px;animation:tfin .2s}
+.tutbox{position:relative;width:min(420px,100%)}
+.tutbox video{display:block;width:100%;max-height:86vh;border-radius:18px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.tutx{position:absolute;top:-14px;left:-10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1F2A22;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:1}
+@keyframes tfin{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -860,7 +867,7 @@ const sw=(a,on,b,sm,extra='')=>`<button class="tog${on?' on':''}" data-a="${a}" 
 function vHome(){
  const trips=store.trips;
  return `<div class="top"><div class="brand"><div class="mark">${IC.bag}</div><div><div class="bname" dir="ltr" style="text-align:right">Sheket</div><div class="bsub">חופשה בראש שקט</div></div></div><button class="thbtn" data-a="theme" aria-label="מצב תצוגה: ${{auto:'אוטומטי',dark:'כהה',light:'בהיר'}[thPref]}" title="מצב תצוגה">${ico(thPref==='dark'?'moon':thPref==='light'?'sun':'auto',20)}</button></div>
- <div class="pad row" style="padding-top:18px;align-items:flex-end"><div><div class="mut">${trips.length?'ברוכים השבים,':'שלום,'}</div><h1 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">לאן נוסעים הפעם?</h1></div>${heroSvg()}</div>
+ <div class="pad row" style="padding-top:18px;align-items:flex-end"><div><div class="mut">${trips.length?'ברוכים השבים,':'שלום,'}</div><h1 style="font-size:clamp(22px,6.6vw,28px);white-space:nowrap">לאן נוסעים הפעם?</h1><button class="tutl" data-a="tut"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg>איך זה עובד? סרטון הדרכה</button></div>${heroSvg()}</div>
  <div class="pad" style="padding-top:18px"><button class="cta" data-a="new"><div><b>טיול חדש</b><span>3 דקות ב&thinsp;5 צעדים<svg width="50" height="16" viewBox="0 0 60 19" fill="#fff" aria-hidden="true" style="vertical-align:-3px;margin-inline-start:8px"><ellipse cx="5" cy="5" rx="4" ry="2.4"/><ellipse cx="10.8" cy="5" rx="1.5" ry="1.7"/><ellipse cx="16.5" cy="13.5" rx="4" ry="2.4"/><ellipse cx="22.3" cy="13.5" rx="1.5" ry="1.7"/><ellipse cx="28" cy="5" rx="4" ry="2.4" opacity=".8"/><ellipse cx="33.8" cy="5" rx="1.5" ry="1.7" opacity=".8"/><ellipse cx="39.5" cy="13.5" rx="4" ry="2.4" opacity=".6"/><ellipse cx="45.3" cy="13.5" rx="1.5" ry="1.7" opacity=".6"/><ellipse cx="51" cy="5" rx="4" ry="2.4" opacity=".4"/><ellipse cx="56.8" cy="5" rx="1.5" ry="1.7" opacity=".4"/></svg></span></div><div class="plus">${IC.plus}</div></button></div>
  <div class="pad" style="padding-top:20px"><div class="mut" style="font-weight:700;margin-bottom:10px">התחלה מהירה</div><div class="chips">${PRESETS.map((p,i)=>`<button class="chip" data-a="preset" data-i="${i}" style="display:inline-flex;align-items:center;gap:6px">${ico(p.ic,17)}${p.l}</button>`).join('')}</div></div>
  ${installCard()}
@@ -1039,6 +1046,10 @@ function vBye(){const t=curTrip(),one=t&&t.travelers.length===1,f=one&&t.travele
   <a class="tellf" href="https://wa.me/?text=${encodeURIComponent(INVITE)}" target="_blank" rel="noopener">${ico('share',18)}<span>ספרו לחברים על Sheket</span></a>
   <div class="bsub" style="margin-top:22px" dir="ltr">Sheket · חופשה בראש שקט</div></div>
   <div class="foot">${ui.ret?'<button class="btn" data-a="home">חזרה לטיולים</button>':'<button class="btn alt" data-a="home">לטיולים שלי</button><button class="btn" data-a="startret">אריזה לחזור</button>'}</div>`;}
+function openTut(){if(document.querySelector('.tutov'))return;const o=document.createElement('div');o.className='tutov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','סרטון הדרכה');
+o.innerHTML='<div class="tutbox"><button class="tutx" aria-label="סגירת הסרטון">&times;</button><video src="/media/sheket-tutorial.mp4" poster="/media/sheket-tutorial.jpg" controls playsinline autoplay preload="metadata"></video></div>';
+const close=()=>{const v=o.querySelector('video');if(v)v.pause();o.remove();document.body.style.overflow='';document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};
+o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.tutx'))close()});document.addEventListener('keydown',esc);document.body.style.overflow='hidden';document.body.appendChild(o);o.querySelector('.tutx').focus()}
 let thPref='auto';try{thPref=localStorage.getItem('sheket-theme')||'auto'}catch(e){}
 const mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 function applyTheme(){const dk=thPref==='dark'||(thPref==='auto'&&mq&&mq.matches);document.documentElement.dataset.theme=dk?'dark':'light';
@@ -1109,6 +1120,7 @@ const A={
  docback(){go(ui.docFrom||'home')},
  contact(){ui.docFrom=['doc','contact'].includes(ui.screen)?ui.docFrom:ui.screen;if(ui.contact&&ui.contact.state==='sent')ui.contact=null;go('contact')},
  consent(){ui.consent=true;try{localStorage.setItem('sheket-consent','1')}catch(e){}render()},
+ tut(){openTut()},
  theme(){thPref={auto:'dark',dark:'light',light:'auto'}[thPref]||'auto';try{localStorage.setItem('sheket-theme',thPref)}catch(e){}applyTheme();toast({auto:'מצב תצוגה: אוטומטי לפי הטלפון',dark:'מצב כהה',light:'מצב בהיר'}[thPref]);render()},
  style(b){const a=ui.draft.styles,k=b.dataset.k,i=a.indexOf(k);i>-1?a.splice(i,1):a.push(k);render()},
  act(b){const a=ui.draft.acts,k=b.dataset.k,i=a.indexOf(k);i>-1?a.splice(i,1):a.push(k);render()},
