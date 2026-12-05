@@ -224,6 +224,94 @@ details.prefs summary{cursor:pointer;color:var(--g);font-weight:700;font-size:14
 .tutbox video{display:block;width:100%;max-height:86vh;border-radius:18px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .tutx{position:absolute;top:-14px;left:-10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#1F2A22;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:1}
 @keyframes tfin{from{opacity:0}}
+
+/* ---------- תכנון בשיחה ---------- */
+.how{display:flex;flex-direction:column;gap:14px}
+.howopt{position:relative;display:flex;align-items:center;gap:16px;width:100%;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:22px;padding:20px 18px;cursor:pointer;color:var(--ink);font:inherit;transition:transform .12s,border-color .12s}
+.howopt:active{transform:scale(.98)}
+.howopt:hover{border-color:var(--g)}
+.howopt b{display:block;font-size:20px;color:var(--gd)}
+.howopt span.s{display:block;font-size:14px;color:var(--mut);margin-top:3px;line-height:1.4}
+.howic{flex:none;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:var(--tint,#EBF6EC);color:var(--g)}
+.howopt.ai{border-color:var(--g);background:linear-gradient(135deg,var(--card),rgba(43,138,62,.07))}
+.howopt.ai .howic{background:var(--g);color:#fff}
+.aitag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:#D6336C;border-radius:6px;padding:1px 7px;margin-bottom:4px}
+.chatwrap{display:flex;flex-direction:column;height:calc(100vh - 72px);height:calc(100dvh - 72px);overflow:hidden}
+.chatwrap .msgs{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:14px}
+.chatwrap .qr{flex:none;max-height:30vh;overflow-y:auto}
+.msgs{flex:1;display:flex;flex-direction:column;gap:10px;padding:14px 16px 8px}
+.msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:16px;line-height:1.5;white-space:pre-line;animation:msgin .25s ease}
+.msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-start-start-radius:6px;color:var(--ink)}
+.msg.me{align-self:flex-end;background:var(--g);color:#fff;border-start-end-radius:6px}
+.msg.sum{max-width:92%;background:var(--card);border:2px solid var(--g)}
+.sumrow{display:flex;gap:10px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.sumrow:last-child{border-bottom:0}
+.sumrow i{font-style:normal;flex:none;width:22px;text-align:center}
+.sumrow b{color:var(--gd);font-weight:700;flex:none;min-width:62px}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes msgin{from{opacity:0;transform:translateY(6px)}}
+.qr{display:flex;flex-wrap:wrap;gap:8px;padding:2px 16px 10px}
+.qr button{border:1.5px solid var(--g);background:transparent;color:var(--g);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.qr button.pri{background:var(--g);color:#fff}
+.composer{position:relative;display:flex;gap:8px;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border:1px solid var(--line);border-radius:999px;margin:6px 12px 0;box-shadow:0 6px 20px rgba(27,77,42,.08)}
+.composer input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 16px;font:inherit;font-size:16px}
+.composer input:focus{outline:none;border-color:var(--g)}
+.cbtn{flex:none;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;background:var(--tint,#EBF6EC);color:var(--g)}
+.cbtn.mic{width:56px;height:56px;background:var(--g);color:#fff;box-shadow:0 6px 18px rgba(43,138,62,.35)}
+.cbtn.mic.on{background:#D6336C;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(214,51,108,.5)}100%{box-shadow:0 0 0 16px rgba(214,51,108,0)}}
+.cbtn:disabled{opacity:.4}
+.spk{border:0;background:none;color:var(--g);cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%}
+.spk.off{color:var(--mut)}
+.listen{font-size:13px;color:#D6336C;font-weight:700;text-align:center;padding:4px 0 0}
+[data-theme=dark] .howopt b{color:#F1E3C2}
+[data-theme=dark] .msg.me{background:#C9A15B;color:#0B0F14}
+.talk{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 16px max(86px,calc(env(safe-area-inset-bottom) + 70px));border-top:1px solid var(--line);background:var(--bg)}
+.talkhint{font-size:14px;font-weight:700;color:var(--mut);text-align:center;min-height:21px;transition:color .2s}
+.talk.listening .talkhint{color:#D6336C}
+.orb{position:relative;width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;color:#fff;display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 30%,#4fc26a,#2B8A3E 60%,#1B4D2A);box-shadow:0 12px 30px rgba(43,138,62,.38),inset 0 -6px 14px rgba(0,0,0,.18);
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;transition:transform .15s,background .2s;animation:breathe 3.2s ease-in-out infinite}
+.orb svg{width:40px;height:40px;position:relative;z-index:2}
+.orb i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(43,138,62,.45);opacity:0;pointer-events:none}
+.talk.listening .orb{transform:scale(1.08);background:radial-gradient(circle at 35% 30%,#f06595,#D6336C 60%,#8f1d45);box-shadow:0 12px 34px rgba(214,51,108,.45);animation:none}
+.talk.listening .orb i{border-color:rgba(214,51,108,.55);animation:ring 1.6s ease-out infinite}
+.talk.listening .orb i:nth-child(2){animation-delay:.53s}.talk.listening .orb i:nth-child(3){animation-delay:1.06s}
+.talk.speaking .orb i{animation:ring 2.4s ease-out infinite}.talk.speaking .orb i:nth-child(2){animation-delay:.8s}.talk.speaking .orb i:nth-child(3){animation-delay:1.6s}
+.talk.off .orb{background:radial-gradient(circle at 35% 30%,#9aa8a0,#6b7a70);box-shadow:none;animation:none}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.bars{display:flex;gap:4px;align-items:center;height:18px}.bars b{width:4px;border-radius:2px;background:currentColor;height:6px}
+.talk.listening .bars b{animation:bar .9s ease-in-out infinite}.talk.listening .bars b:nth-child(2){animation-delay:.15s}.talk.listening .bars b:nth-child(3){animation-delay:.3s}.talk.listening .bars b:nth-child(4){animation-delay:.45s}
+@keyframes bar{0%,100%{height:5px}50%{height:18px}}
+.typerow{display:flex;gap:8px;align-items:center;width:100%;max-width:440px}
+.typerow input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 16px;font:inherit;font-size:16px}
+.typerow input:focus{outline:none;border-color:var(--g)}
+@media (prefers-reduced-motion:reduce){.orb,.orb i,.bars b{animation:none!important}}
+
+.iosbg{position:fixed;inset:0;z-index:90;background:rgba(15,23,17,.38);animation:iosfade .22s ease-out}
+.iosal{position:fixed;z-index:91;top:50%;left:50%;width:min(310px,84vw);transform:translate(-50%,-50%);border-radius:20px;overflow:hidden;
+ background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+ border:1px solid var(--line);box-shadow:0 16px 44px rgba(27,77,42,.22);animation:iospop .26s cubic-bezier(.2,.9,.3,1.2);color:var(--ink);text-align:center}
+.iosh{padding:20px 16px 14px;background:linear-gradient(180deg,var(--tint),transparent)}
+.iosh b{display:block;font-size:18px;font-weight:800;line-height:1.3;color:var(--gd)}
+.iosh span{display:block;font-size:13px;color:var(--mut);margin-top:4px;line-height:1.35}
+.iosb{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--line);background:transparent;padding:13px 16px;font:inherit;color:inherit;cursor:pointer;text-align:start}
+.iosb:active{background:var(--tint)}
+.iosb .howic{width:44px;height:44px;border-radius:13px;background:var(--tint);color:var(--g)}
+.iosb .howic svg{width:24px;height:24px}
+.iosb.ai{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--g) 9%,transparent))}
+.iosb.ai .howic{background:var(--g);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--g) 40%,transparent)}
+.iost{display:flex;flex-direction:column;align-items:flex-start}
+.iost b{font-size:17px;font-weight:700;color:var(--gd)}
+.iost small{font-size:12.5px;color:var(--mut);margin-top:1px}
+.iost .aitag{margin-bottom:3px;background:var(--a)}
+.iosb.cancel{justify-content:center;color:var(--ak);font-size:16px;font-weight:700;padding:14px}
+@keyframes iospop{from{opacity:0;transform:translate(-50%,-50%) scale(1.12)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes iosfade{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -265,7 +353,7 @@ const PRESETS=[
  {l:'סקי',ic:'ski',fill:'snow',trip:{abroad:true,dest:'',styles:['ski'],nights:6,luggage:'big'}},
  {l:'עיר באירופה',ic:'city',fill:'mild',trip:{abroad:true,dest:'',styles:['city'],nights:4,luggage:'carry',acts:['shopping','evening']}}
 ];
-const LEGAL={"terms": {"t": "תנאי שימוש", "h": "<p>ברוכים הבאים ל־Sheket (״שקט״, ״האתר״). האתר מופעל על ידי יונתן ע. (״המפעיל״). השימוש באתר מהווה הסכמה לתנאים אלה. אם אינכם מסכימים להם, אנא אל תשתמשו באתר.</p>\n<h2>1. השירות</h2>\n<p>Sheket הוא כלי חינמי שבונה רשימת אריזה לחופשה ולטיול לפי פרטים שאתם מזינים: יעד, תאריכים, סגנון טיול, נוסעים ומזג אוויר. הרשימות הן המלצה כללית בלבד.</p>\n<h2>2. אחריות המשתמש</h2>\n<ul><li>האחריות לאריזה, לבדיקת מסמכי נסיעה, לדרישות כניסה ולוויזות היא שלכם בלבד.</li>\n<li>כללי חברות תעופה ושדות תעופה (נוזלים, מצתים, סוללות, משקל) משתנים. יש לבדוק אותם מול חברת התעופה לפני הטיסה.</li>\n<li>תוקף דרכון, ביטוח ומידע רפואי – יש לבדוק מול הגורם הרשמי המתאים.</li></ul>\n<h2>3. מזג אוויר ומידע מצד שלישי</h2>\n<p>תחזיות מזג האוויר מגיעות מהשירות Open-Meteo, ולתאריכים רחוקים מוצגת הערכה לפי ממוצעים עונתיים. המידע עשוי להיות לא מדויק או לא זמין, והמפעיל אינו אחראי לו.</p>\n<h2>4. הגבלת אחריות</h2>\n<p>האתר ניתן כפי שהוא (AS IS). המפעיל לא יהיה אחראי לכל נזק, הוצאה או אובדן, ישיר או עקיף, שנגרמו משימוש באתר או מהסתמכות על הרשימות, לרבות פריט שנשכח, עיכוב בטיסה או סירוב כניסה למדינה.</p>\n<h2>5. שימוש מותר</h2>\n<p>מותר להשתמש באתר לשימוש אישי. אין להעתיק את האתר או את תכניו, לשבש את פעולתו, או להשתמש בו לכל מטרה בלתי חוקית.</p>\n<h2>6. קניין רוחני</h2>\n<p>כל הזכויות בעיצוב, בקוד, בשם Sheket ובתכנים שמורות למפעיל.</p>\n<h2>7. פרסומות וקישורים</h2>\n<p>האתר עשוי להציג בעתיד פרסומות או קישורים לאתרים של צדדים שלישיים. המפעיל אינו אחראי לתוכן או לשירות של צדדים שלישיים.</p>\n<h2>8. שינויים</h2>\n<p>המפעיל רשאי לעדכן את האתר ואת תנאי השימוש מעת לעת. הנוסח המעודכן יפורסם בעמוד זה.</p>\n<h2>9. דין וסמכות שיפוט</h2>\n<p>על תנאים אלה יחולו דיני מדינת ישראל, וסמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בישראל.</p>\n<h2>10. יצירת קשר</h2>\n<p>לשאלות ופניות: דרך <a href=\"/#contact\" data-a=\"contact\">טופס יצירת קשר</a> באתר.</p>"}, "privacy": {"t": "מדיניות פרטיות", "h": "<p>הפרטיות שלכם חשובה לנו. מדיניות זו מסבירה איזה מידע Sheket משתמש בו ואיך. האתר מופעל על ידי יונתן ע..</p>\n<h2>1. מה נשמר ואיפה</h2>\n<p>הטיולים, הרשימות וההעדפות שאתם מזינים נשמרים רק בדפדפן של המכשיר שלכם (Local Storage). המידע לא נשלח אלינו ולא נשמר בשרתים שלנו. גם אישור התנאים ובחירת מצב התצוגה נשמרים כך.</p>\n<h2>2. מזג אוויר</h2>\n<p>כדי להציג תחזית, האתר שולח לשירות Open-Meteo את מיקום היעד (קואורדינטות של העיר) ואת התאריכים. לא נשלח שום פרט מזהה עליכם.</p>\n<h2>3. פניות דרך טופס יצירת קשר</h2>\n<p>כששולחים פנייה, תוכן הפנייה (עד 250 תווים), ואם בחרתם למסור – שם וכתובת מייל לחזרה, נשלחים אל המפעיל בדואר אלקטרוני באמצעות שירותי Google. המידע משמש רק כדי לטפל בפנייה ולחזור אליכם.</p>\n<h2>4. מדידת שימוש אנונימית</h2>\n<p>כדי לדעת כמה אנשים משתמשים באתר, האתר שולח לחשבון Google של המפעיל נתוני שימוש אנונימיים: מזהה אקראי שנוצר בדפדפן שלכם (לא קשור לשם, למייל או לטלפון), זמן הכניסה ומשך השימוש, הדף, האתר שממנו הגעתם (למשל אינסטגרם או גוגל) וסוג המכשיר (נייד או מחשב). לא נאספים כתובת IP, תוכן הרשימות או פרטים מזהים. האתר אינו משתמש בעוגיות מעקב או בפרסומות. אפשר למחוק את המזהה בניקוי נתוני האתר בהגדרות הדפדפן. אם נוסיף פרסומות בעתיד, נעדכן מדיניות זו ונבקש את הסכמתכם כנדרש.</p>\n<h2>5. הרשמה</h2>\n<p>אין הרשמה ואין חשבונות משתמש. אם נוסיף אפשרות התחברות בעתיד, נעדכן מדיניות זו.</p>\n<h2>6. מחיקת מידע</h2>\n<p>אפשר למחוק כל טיול מתוך האתר. כדי למחוק את כל המידע, נקו את נתוני האתר בהגדרות הדפדפן.</p>\n<h2>7. הזכויות שלכם</h2>\n<p>בהתאם לחוק הגנת הפרטיות, התשמ״א־1981, אתם רשאים לפנות אלינו בכל שאלה לגבי מידע עליכם דרך <a href=\"/#contact\" data-a=\"contact\">טופס יצירת קשר</a>.</p>\n<h2>8. שינויים</h2>\n<p>נעדכן מדיניות זו בעמוד זה כשיהיו שינויים.</p>"}, "accessibility": {"t": "הצהרת נגישות", "h": "<p>אנו רואים חשיבות רבה במתן שירות שוויוני לכל המשתמשים, ופועלים להנגיש את Sheket לאנשים עם מוגבלות, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות ולתקן הישראלי 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>\n<h2>מה עשינו</h2>\n<ul><li>האתר בנוי בעברית ובכיוון מימין לשמאל.</li>\n<li>כפתורים ושדות אמיתיים שאפשר להפעיל גם במקלדת, עם סימון פוקוס ברור.</li>\n<li>תיאורים לקוראי מסך בכפתורים עם אייקון בלבד.</li>\n<li>ניגודיות צבעים גבוהה, ומצב כהה ומצב בהיר.</li>\n<li>אזורי לחיצה בגודל של 44 פיקסלים לפחות.</li>\n<li>הפסקת אנימציות למי שהגדיר במכשיר ״הפחתת תנועה״.</li>\n<li>האתר מתאים את עצמו לטלפון, לטאבלט ולמחשב.</li></ul>\n<h2>מגבלות ידועות</h2>\n<p>ייתכן שחלקים באתר עדיין אינם נגישים במלואם. אנו ממשיכים לבדוק ולשפר.</p>\n<h2>פנייה בנושא נגישות</h2>\n<p>נתקלתם בבעיה? נשמח לשמוע ולתקן. רכז הנגישות: יונתן ע.. אפשר לפנות דרך <a href=\"/#contact\" data-a=\"contact\">טופס יצירת קשר</a>.</p>\n<p>תאריך עדכון ההצהרה: דצמבר 2026.</p>"}};const CONTACT_URL='https://script.google.com/macros/s/AKfycbzSYu7GL3TpwhKWfQ3fN73CTlsiyylxvnD0MqLCtiwBn3j7M-meUfrj-1zCkohyemjY/exec';/* Google Apps Script web app URL */
+const LEGAL={"terms": {"t": "תנאי שימוש", "h": "<p>ברוכים הבאים ל־Sheket (״שקט״, ״האתר״). האתר מופעל על ידי יונתן ע. (״המפעיל״). השימוש באתר מהווה הסכמה לתנאים אלה. אם אינכם מסכימים להם, אנא אל תשתמשו באתר.</p>\n<h2>1. השירות</h2>\n<p>Sheket הוא כלי חינמי שבונה רשימת אריזה לחופשה ולטיול לפי פרטים שאתם מזינים בטופס או מספרים בשיחה: יעד, תאריכים, סגנון טיול, נוסעים ומזג אוויר. הרשימות הן המלצה כללית בלבד.</p>\n<h2>2. תכנון בשיחה קולית</h2>\n<p>אפשר לתכנן טיול גם בשיחה עם עוזרת וירטואלית, בקול או בכתב. העוזרת היא תוכנה אוטומטית שפועלת לפי כללים קבועים, ולא אדם. היא עלולה לא להבין נכון חלק מהדברים, ולכן חשוב לבדוק את הסיכום שהיא מציגה לפני יצירת הרשימה, ואת הרשימה עצמה. הקול של העוזרת הוא קול מוקלט מראש שנוצר בעזרת בינה מלאכותית.</p>\n<h2>3. אחריות המשתמש</h2>\n<ul><li>האחריות לאריזה, לבדיקת מסמכי נסיעה, לדרישות כניסה ולוויזות היא שלכם בלבד.</li>\n<li>כללי חברות תעופה ושדות תעופה (נוזלים, מצתים, סוללות, משקל) משתנים. יש לבדוק אותם מול חברת התעופה לפני הטיסה.</li>\n<li>תוקף דרכון, ביטוח ומידע רפואי – יש לבדוק מול הגורם הרשמי המתאים.</li></ul>\n<h2>4. מזג אוויר ומידע מצד שלישי</h2>\n<p>תחזיות מזג האוויר מגיעות מהשירות Open-Meteo, ולתאריכים רחוקים מוצגת הערכה לפי ממוצעים עונתיים. המידע עשוי להיות לא מדויק או לא זמין, והמפעיל אינו אחראי לו.</p>\n<h2>5. הגבלת אחריות</h2>\n<p>האתר ניתן כפי שהוא (AS IS). המפעיל לא יהיה אחראי לכל נזק, הוצאה או אובדן, ישיר או עקיף, שנגרמו משימוש באתר או מהסתמכות על הרשימות, לרבות פריט שנשכח, עיכוב בטיסה או סירוב כניסה למדינה.</p>\n<h2>6. שימוש מותר</h2>\n<p>מותר להשתמש באתר לשימוש אישי. אין להעתיק את האתר או את תכניו, לשבש את פעולתו, או להשתמש בו לכל מטרה בלתי חוקית.</p>\n<h2>7. קניין רוחני</h2>\n<p>כל הזכויות בעיצוב, בקוד, בשם Sheket ובתכנים שמורות למפעיל.</p>\n<h2>8. פרסומות וקישורים</h2>\n<p>האתר עשוי להציג בעתיד פרסומות או קישורים לאתרים של צדדים שלישיים. המפעיל אינו אחראי לתוכן או לשירות של צדדים שלישיים.</p>\n<h2>9. שינויים</h2>\n<p>המפעיל רשאי לעדכן את האתר ואת תנאי השימוש מעת לעת. הנוסח המעודכן יפורסם בעמוד זה.</p>\n<h2>10. דין וסמכות שיפוט</h2>\n<p>על תנאים אלה יחולו דיני מדינת ישראל, וסמכות השיפוט הבלעדית נתונה לבתי המשפט המוסמכים בישראל.</p>\n<h2>11. יצירת קשר</h2>\n<p>לשאלות ופניות: דרך <a href=\"/#contact\" data-a=\"contact\">טופס יצירת קשר</a> באתר.</p>"}, "privacy": {"t": "מדיניות פרטיות", "h": "<p>הפרטיות שלכם חשובה לנו. מדיניות זו מסבירה איזה מידע Sheket משתמש בו ואיך. האתר מופעל על ידי יונתן ע..</p>\n<h2>1. מה נשמר ואיפה</h2>\n<p>הטיולים, הרשימות וההעדפות שאתם מזינים נשמרים רק בדפדפן של המכשיר שלכם (Local Storage). המידע לא נשלח אלינו ולא נשמר בשרתים שלנו. גם אישור התנאים ובחירת מצב התצוגה נשמרים כך.</p>\n<h2>2. מזג אוויר</h2>\n<p>כדי להציג תחזית, האתר שולח לשירות Open-Meteo את מיקום היעד (קואורדינטות של העיר) ואת התאריכים. לא נשלח שום פרט מזהה עליכם.</p>\n<h2>3. שיחה קולית</h2>\n<p>אם בוחרים לתכנן טיול בשיחה קולית ומדברים במיקרופון, זיהוי הדיבור מתבצע על ידי הדפדפן או מערכת ההפעלה במכשיר שלכם (למשל Google בדפדפן Chrome או Apple ב־Safari). שירותים אלה עשויים לעבד את ההקלטה בשרתים שלהם, לפי מדיניות הפרטיות שלהם. Sheket אינו מקליט את הקול שלכם, אינו שומר אותו ואינו מקבל אותו. המיקרופון פועל רק אחרי שאישרתם הרשאה בדפדפן, ורק כל עוד מחזיקים את כפתור הדיבור. אפשר גם לכתוב במקום לדבר.</p>\n<p>הטקסט של השיחה מעובד בדפדפן בלבד ולא נשלח אלינו. גם פרטים אישיים שתספרו בשיחה, כמו תרופות קבועות, משקפיים או שמירת שבת, נשמרים רק במכשיר שלכם, כמו שאר פרטי הטיול. הקול של העוזרת מושמע מקבצים מוקלטים מראש שנמצאים באתר, ולא נשלח בשבילו שום מידע.</p>\n<h2>4. פניות דרך טופס יצירת קשר</h2>\n<p>כששולחים פנייה, תוכן הפנייה (עד 250 תווים), ואם בחרתם למסור – שם וכתובת מייל לחזרה, נשלחים אל המפעיל בדואר אלקטרוני באמצעות שירותי Google. המידע משמש רק כדי לטפל בפנייה ולחזור אליכם.</p>\n<h2>5. מדידת שימוש אנונימית</h2>\n<p>כדי לדעת כמה אנשים משתמשים באתר, האתר שולח לחשבון Google של המפעיל נתוני שימוש אנונימיים: מזהה אקראי שנוצר בדפדפן שלכם (לא קשור לשם, למייל או לטלפון), זמן הכניסה ומשך השימוש, הדף, האתר שממנו הגעתם (למשל אינסטגרם או גוגל) וסוג המכשיר (נייד או מחשב). לא נאספים כתובת IP, תוכן הרשימות או פרטים מזהים. האתר אינו משתמש בעוגיות מעקב או בפרסומות. אפשר למחוק את המזהה בניקוי נתוני האתר בהגדרות הדפדפן. אם נוסיף פרסומות בעתיד, נעדכן מדיניות זו ונבקש את הסכמתכם כנדרש.</p>\n<h2>6. הרשמה</h2>\n<p>אין הרשמה ואין חשבונות משתמש. אם נוסיף אפשרות התחברות בעתיד, נעדכן מדיניות זו.</p>\n<h2>7. מחיקת מידע</h2>\n<p>אפשר למחוק כל טיול מתוך האתר. כדי למחוק את כל המידע, נקו את נתוני האתר בהגדרות הדפדפן.</p>\n<h2>8. הזכויות שלכם</h2>\n<p>בהתאם לחוק הגנת הפרטיות, התשמ״א־1981, אתם רשאים לפנות אלינו בכל שאלה לגבי מידע עליכם דרך <a href=\"/#contact\" data-a=\"contact\">טופס יצירת קשר</a>.</p>\n<h2>9. שינויים</h2>\n<p>נעדכן מדיניות זו בעמוד זה כשיהיו שינויים.</p>"}, "accessibility": {"t": "הצהרת נגישות", "h": "<p>אנו רואים חשיבות רבה במתן שירות שוויוני לכל המשתמשים, ופועלים להנגיש את Sheket לאנשים עם מוגבלות, בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות ולתקן הישראלי 5568, המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>\n<h2>מה עשינו</h2>\n<ul><li>האתר בנוי בעברית ובכיוון מימין לשמאל.</li>\n<li>כפתורים ושדות אמיתיים שאפשר להפעיל גם במקלדת, עם סימון פוקוס ברור.</li>\n<li>תיאורים לקוראי מסך בכפתורים עם אייקון בלבד.</li>\n<li>ניגודיות צבעים גבוהה, ומצב כהה ומצב בהיר.</li>\n<li>אזורי לחיצה בגודל של 44 פיקסלים לפחות.</li>\n<li>הפסקת אנימציות למי שהגדיר במכשיר ״הפחתת תנועה״.</li>\n<li>האתר מתאים את עצמו לטלפון, לטאבלט ולמחשב.</li>\n<li>אפשר לתכנן טיול בשתי דרכים: מילוי פרטים בטופס, או שיחה עם עוזרת וירטואלית בקול או בכתב.</li>\n<li>כל מה שהעוזרת אומרת מוצג גם בכתב על המסך, והודעות חדשות מוקראות לקוראי מסך.</li>\n<li>אפשר להשתיק את הקול של העוזרת בכפתור הרמקול, ולהמשיך בכתב.</li>\n<li>חלון הבחירה בין הדרכים מסומן לקוראי מסך כחלון דו־שיח, ונסגר בכפתור ״ביטול״ או במקש Escape.</li></ul>\n<h2>מגבלות ידועות</h2>\n<p>ייתכן שחלקים באתר עדיין אינם נגישים במלואם. אנו ממשיכים לבדוק ולשפר.</p>\n<p>זיהוי הדיבור בשיחה הקולית תלוי בדפדפן ובמכשיר. בחלק מהדפדפנים המיקרופון אינו זמין, ואז אפשר לכתוב את התשובות או להשתמש במילוי פרטים.</p>\n<h2>פנייה בנושא נגישות</h2>\n<p>נתקלתם בבעיה? נשמח לשמוע ולתקן. רכז הנגישות: יונתן ע.. אפשר לפנות דרך <a href=\"/#contact\" data-a=\"contact\">טופס יצירת קשר</a>.</p>\n<p>תאריך עדכון ההצהרה: דצמבר 2026.</p>"}};const CONTACT_URL='https://script.google.com/macros/s/AKfycbzSYu7GL3TpwhKWfQ3fN73CTlsiyylxvnD0MqLCtiwBn3j7M-meUfrj-1zCkohyemjY/exec';/* Google Apps Script web app URL */
 const LEGAL_UPD="דצמבר 2026";
 const ICP={
 share:'<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>',
@@ -1080,9 +1168,9 @@ function consentBar(){let ok=false;try{ok=localStorage.getItem('sheket-consent')
  if(ok||ui.consent||ui.screen==='doc')return'';
  return `<div class="consent" role="dialog" aria-label="אישור תנאי שימוש"><p>השימוש ב־Sheket כפוף ל<button data-a="doc" data-k="terms">תנאי השימוש</button> ול<button data-a="doc" data-k="privacy">מדיניות הפרטיות</button>. הרשימות נשמרות רק במכשיר שלכם.</p><button class="cbtn" data-a="consent">מאשר/ת</button></div>`;}
 function render(){
- const v={contact:vContact,doc:vDoc,home:vHome,wiz:vWizard,list:vList,check:vCheck,share:vShare,bye:vBye}[ui.screen]||vHome;
+ const v={contact:vContact,doc:vDoc,home:vHome,wiz:vWizard,list:vList,check:vCheck,share:vShare,bye:vBye,how:vHow,chat:vChat}[ui.screen]||vHome;
  const seo=document.getElementById('about');if(seo)seo.hidden=ui.screen!=='home';app.style.minHeight=ui.screen==='home'?'auto':'';
- app.innerHTML=v()+consentBar()+(ui.toast?`<div class="toast" role="status">${esc(ui.toast)}${ui.undo?'<button data-a="undo">ביטול</button>':''}</div>`:'');
+ app.innerHTML=v()+(ui.screen==='chat'?'':consentBar())+(ui.howOpen&&ui.screen!=='chat'?vHowSheet():'')+(ui.toast?`<div class="toast" role="status">${esc(ui.toast)}${ui.undo?'<button data-a="undo">ביטול</button>':''}</div>`:'');
 }
 let tTimer;
 function toast(m,undo){ui.toast=m;ui.undo=undo||null;clearTimeout(tTimer);tTimer=setTimeout(()=>{ui.toast=null;ui.undo=null;render()},4000);}
@@ -1153,6 +1241,425 @@ const A={
  hidew(b){const t=curTrip();t.hidden.push(b.dataset.id);save();render()},
  async copy(){try{await navigator.clipboard.writeText(shareText(curTrip()));toast('הרשימה הועתקה')}catch(e){toast('לא הצלחנו להעתיק. סמנו את הטקסט והעתיקו ידנית')}render()}
 };
+
+/* ================= תכנון טיול בשיחה (רובוט, בלי עלות) ================= */
+const VX={
+ MONTHS:[['ינואר'],['פברואר','פבואר'],['מרץ','מרס','מארס'],['אפריל'],['מאי'],['יוני'],['יולי'],['אוגוסט'],['ספטמבר'],['אוקטובר'],['נובמבר'],['דצמבר']],
+ NUM:{'אחד':1,'אחת':1,'שניים':2,'שתיים':2,'שני':2,'שתי':2,'שלוש':3,'שלושה':3,'ארבע':4,'ארבעה':4,'חמש':5,'חמישה':5,'שש':6,'שישה':6,'שבע':7,'שבעה':7,'שמונה':8,'תשע':9,'תשעה':9,'עשר':10,'עשרה':10,'אחד עשר':11,'שתים עשרה':12,'שנים עשר':12,'ארבעה עשר':14},
+ WD:['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],
+ YES:/^(כן|כמובן|בטח|נכון|יאללה|סבבה|אוקיי|אוקי|ok|מאשר|מאשרת|מעולה|יופי|בדיוק|מושלם|תבנה|תכין|קדימה|אחלה|נראה טוב|הכל נכון|הכול נכון|נשמע טוב)(\s|$)/,
+ NO:/^(לא|אין|בלי|ממש לא|לא צריך|אף אחד|כלום|זהו|לא תודה|לא משהו|שום דבר)(\s|$)/,
+ PFX:['','ו','ל','ב','מ','ה','ול','וב','ומ','וה','של','ש','לה','בה','מה','כש']
+};
+function vNum(w){if(w==null)return null;if(/^\d+$/.test(w))return +w;return VX.NUM[w]??null;}
+const vClean=s=>String(s||'').replace(/[“”"׳״]/g,m=>m==='׳'?"'":'"').replace(/\s+/g,' ').trim();
+const vPre=s=>s.replace(/סופ["״']?ש/g,'סופש').replace(/חבר['׳]ה/g,'חבריה').replace(/סה["״]כ/g,'סהכ');
+const vHas=(t,re)=>re.test(t);
+function vNeg(t,idx){const pre=t.slice(Math.max(0,idx-14),idx);return /(לא|בלי|אין|אף)\s*(ממש\s*)?(\S+\s*)?$/.test(pre)&&!/לא\s+(יכול|יכולה)/.test(pre);}
+
+/* ---- יעד ---- */
+function vFindPlace(text){
+ const n=norm(text).replace(/[!?]/g,' ');const words=n.split(' ').filter(Boolean);
+ const cityIx=new Map(),ctryIx=new Map();
+ CITIES.forEach((c,i)=>{const k=norm(c.name);if(!cityIx.has(k))cityIx.set(k,i)});
+ COUNTRIES.forEach(c=>[c.name,...(c.al||[])].forEach(x=>{const k=norm(x);if(k&&!ctryIx.has(k))ctryIx.set(k,c.cc)}));
+ let best=null;
+ for(let len=3;len>=1;len--)for(let i=0;i+len<=words.length;i++){
+  const raw=words.slice(i,i+len).join(' ');
+  for(const p of VX.PFX){if(p&&!raw.startsWith(p))continue;const k=raw.slice(p.length);if(k.length<2)continue;
+   if(cityIx.has(k)){const c=CITIES[cityIx.get(k)];const cand={type:'city',i:cityIx.get(k),cc:c.cc,name:c.name,len,pfx:p.length};if(!best||best.type!=='city'||len>best.len)best=cand}
+   else if(ctryIx.has(k)&&(!best||(best.type==='country'&&len>best.len))){best={type:'country',cc:ctryIx.get(k),name:CMAP[ctryIx.get(k)].name,len}}
+  }}
+ if(!best){for(const w of words){for(const p of VX.PFX){if(p&&!w.startsWith(p))continue;const k=w.slice(p.length);if(k.length<4)continue;
+   const r=searchPlaces(k).filter(x=>x.s>=3);if(r.length){best=r[0].type==='city'?{type:'city',i:r[0].i,cc:r[0].cc,name:r[0].name}:{type:'country',cc:r[0].cc,name:r[0].name};break}}if(best)break}}
+ return best;}
+function vSetCity(d,i){const c=CITIES[i];d.country=c.cc;d.loc={name:c.name,cc:c.cc,country:CMAP[c.cc].name,lat:c.lat,lon:c.lon,clim:c.clim};d.hood=null;d.dest=c.name;d.abroad=c.cc!=='IL';d.wx=null;}
+function vCityList(cc){return CITIES.map((c,i)=>({c,i})).filter(x=>x.c.cc===cc);}
+
+/* ---- תאריכים ---- */
+function vMonthIx(w){const x=w.replace(/^(ב|ל|מ|וב|ו)/,'');return VX.MONTHS.findIndex(a=>a.some(m=>x===m||x.startsWith(m)));}
+function vFixYear(y,m,d){const t=todayS();let s=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;if(s<t)s=`${y+1}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;return s;}
+function vParseDate(t){
+ const T=todayS(),Y=+T.slice(0,4),out={};let m;
+ // טווח מספרי: 15-20.3 / 15.3-20.3
+ if(m=t.match(/(\d{1,2})\s*[.\/]\s*(\d{1,2})(?:\s*[.\/]\s*(\d{2,4}))?\s*(?:-|–|עד|ועד)\s*(?:ה-?)?(\d{1,2})\s*[.\/]\s*(\d{1,2})/)){out.date=vFixYear(m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):Y,+m[2],+m[1]);const e=vFixYear(+out.date.slice(0,4),+m[5],+m[4]);out.nights=Math.max(1,Math.round((new Date(e)-new Date(out.date))/864e5));return out}
+ if(m=t.match(/(\d{1,2})\s*(?:-|–|עד|ועד)\s*(?:ה-?)?(\d{1,2})\s*[.\/]\s*(\d{1,2})/)){out.date=vFixYear(Y,+m[3],+m[1]);out.nights=Math.max(1,+m[2]-+m[1]);return out}
+ // טווח עם חודש במילים: 15 עד 20 במרץ / מה-15 עד ה-20 למרץ
+ const words=t.split(/\s+/);
+ for(let i=0;i<words.length;i++){const mi=vMonthIx(words[i]);if(mi<0)continue;
+  const before=t.slice(0,t.indexOf(words[i]));let r;
+  if(r=before.match(/(\d{1,2})\s*(?:-|–|עד|ועד)\s*(?:ה-?)?(\d{1,2})\s*$/)){out.date=vFixYear(Y,mi+1,+r[1]);out.nights=Math.max(1,+r[2]-+r[1]);return out}
+  if(r=before.match(/(\d{1,2})\s*$/)){out.date=vFixYear(Y,mi+1,+r[1]);return out}
+  if(/תחילת\s*$/.test(before)){out.date=vFixYear(Y,mi+1,3);out.approx=true;return out}
+  if(/(אמצע)\s*$/.test(before)){out.date=vFixYear(Y,mi+1,15);out.approx=true;return out}
+  if(/סוף\s*$/.test(before)){out.date=vFixYear(Y,mi+1,25);out.approx=true;return out}
+  if(/^(ב|ל)/.test(words[i])||/(חודש)\s*$/.test(before)){out.date=vFixYear(Y,mi+1,10);out.approx=true;return out}}
+ if(m=t.match(/(?:^|\D)(\d{1,2})\s*[.\/]\s*(\d{1,2})(?:\s*[.\/]\s*(\d{2,4}))?(?!\d)/)){if(+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31){out.date=vFixYear(m[3]?(+m[3]<100?2000+ +m[3]:+m[3]):Y,+m[2],+m[1]);return out}}
+ if(/מחרתיים/.test(t)){out.date=addD(T,2);return out}
+ if(/מחר/.test(t)){out.date=addD(T,1);return out}
+ if(/(^|\s)היום(\s|$)/.test(t)&&/(יוצא|טס|נוסע|היום)/.test(t)){out.date=T;return out}
+ if(m=t.match(/בעוד\s+(\S+)?\s*(ימים|יום|שבועות|שבוע|שבועיים|חודשים|חודש|חודשיים)/)){const n=vNum(m[1])||1,u=m[2];
+  out.date=addD(T,u==='שבועיים'?14:u==='חודשיים'?60:/שבוע/.test(u)?7*n:/חודש/.test(u)?30*n:n);out.approx=/חודש/.test(u);return out}
+ if(/בשבוע הבא/.test(t)){out.date=addD(T,7);out.approx=true;return out}
+ if(/(בסופש|בסוף השבוע|סופש הקרוב|סוף שבוע הקרוב|סוף השבוע הזה)/.test(t)){const g=new Date(T+'T00:00Z').getUTCDay();out.date=addD(T,(5-g+7)%7||7);out.wknd=true;return out}
+ if(/בחודש הבא/.test(t)){const d=new Date(T+'T00:00Z');d.setUTCMonth(d.getUTCMonth()+1,10);out.date=iso(d);out.approx=true;return out}
+ for(let k=0;k<7;k++){if(new RegExp('(ביום|יום)\\s+'+VX.WD[k]+'(?!\\S)').test(t)||(k===6&&/(^|\s)(ב)?שבת(\s|$)/.test(t)&&/(יוצאים|טסים|נוסעים|יוצא|טס|נוסע)/.test(t))){const g=new Date(T+'T00:00Z').getUTCDay();out.date=addD(T,((k-g+7)%7)||7);return out}}
+ return out;}
+function vParseNights(t){let m;
+ if(m=t.match(/(\d+|[א-ת]+(?:\s+עשרה?)?)\s+לילות/)){const n=vNum(m[1]);if(n)return n}
+ if(/לילה אחד|ללילה/.test(t))return 1;
+ if(/שני לילות|שתי לילות/.test(t))return 2;
+ if(m=t.match(/(\d+|[א-ת]+)\s+ימים/)){const n=vNum(m[1]);if(n&&!/בעוד\s+\S+\s+ימים/.test(t))return Math.max(1,n-1)}
+ if(/יומיים/.test(t)&&!/בעוד יומיים/.test(t))return 1;
+ if(/שלושה שבועות/.test(t))return 21;
+ if(/שבועיים/.test(t)&&!/בעוד שבועיים/.test(t))return 14;
+ if(/חודש/.test(t)&&/(ל|של)חודש|חודש שלם|חודש ימים/.test(t))return 30;
+ if(/(לשבוע|שבוע שלם|של שבוע|שבוע ימים|^שבוע$|\sשבוע$|למשך שבוע|כשבוע|בערך שבוע)/.test(t))return 7;
+ if(/(סופש|סוף שבוע|סופשבוע)/.test(t))return 2;
+ return null;}
+
+/* ---- מי נוסע ---- */
+function vAgeKind(a){return a<2?'baby':a<13?'kid':a<18?'teen':'adult'}
+function vParseWho(t,st){const add=[];let solo=false,userG=null,m;
+ if(/(לבד|רק אני|אני לבד|סולו|בעצמי)/.test(t))solo=true;
+ if(/(אשתי|אישתי|בת הזוג|בת זוגי|זוגתי|החברה שלי|חברה שלי|ארוסתי)/.test(t)){add.push({name:'בת הזוג',gender:'f',age:'adult'});userG='m'}
+ if(/(בעלי|בן הזוג|בן זוגי|החבר שלי|חבר שלי|ארוסי)/.test(t)){add.push({name:'בן הזוג',gender:'m',age:'adult'});userG=userG||'f'}
+ if(/(^|\s)(זוג|כזוג|בזוג|זוגי)(\s|$)/.test(t)&&!add.length)add.push({name:'בן/בת הזוג',gender:st.gender==='f'?'m':'f',age:'adult'});
+ [['אמא שלי|אמא','אמא','f'],['אבא שלי|אבא','אבא','m'],['אחותי','אחותי','f'],['אחי','אחי','m'],['סבתא','סבתא','f'],['סבא','סבא','m']].forEach(([re,nm,g])=>{if(new RegExp('(^|\\s|ו|עם\\s)('+re+')(\\s|$)').test(t))add.push({name:nm,gender:g,age:'adult'})});
+ // ילדים
+ const ages=[];let r=/(?:בן|בת|בני|בנות|גיל|גילאי|בגילאי|בגיל)\s+((?:ו?-?\s*\d{1,2}\s*(?:,|ו|-|\s)?\s*)+)/g;
+ while(m=r.exec(t))(m[1].match(/\d{1,2}/g)||[]).forEach(x=>{if(+x<18)ages.push(+x)});
+ let nk=null;if(m=t.match(/(\d+|[א-ת]+)\s+(ילדים|ילדות|ילדים קטנים|הילדים)/))nk=vNum(m[1]);
+ if(nk==null&&/(עם הילד|והילד|ילד אחד|ילדה אחת|הבן שלי|הבת שלי|בני הקטן|ביתי)/.test(t))nk=1;
+ const babies=(t.match(/תינוק|תינוקת|בייבי|פעוט/g)||[]).length;
+ const kidsVague=/(הילדים|עם ילדים|והילדים|משפחה|המשפחה)/.test(t)&&nk==null&&!ages.length;
+ const nKids=Math.max(nk||0,ages.length);
+ for(let k=0;k<nKids;k++){const a=ages[k];add.push({name:a!=null?(a<2?'תינוק':'ילד/ה בגיל '+a):'ילד '+(k+1),gender:'m',age:a!=null?vAgeKind(a):'kid',ageN:a})}
+ for(let k=0;k<babies;k++)add.push({name:babies>1?'תינוק '+(k+1):'התינוק',gender:'m',age:'baby'});
+ // חברים
+ if(m=t.match(/(\d+|[א-ת]+)\s+(חברים|חברות|חבריה|אנשים)/)){let n=vNum(m[1]);if(n){if(/סה"כ|ביחד|כולל אותי|אנחנו/.test(t))n=n-1;for(let k=0;k<n;k++)add.push({name:(m[2]==='חברות'?'חברה ':'חבר ')+(k+1),gender:m[2]==='חברות'?'f':'m',age:'adult'})}}
+ else if(m=t.match(/אנחנו\s+(\d+|[א-ת]+)(?!\s*(ימים|לילות))/)){const n=vNum(m[1]);if(n&&n>1&&!add.length)for(let k=1;k<n;k++)add.push({name:'נוסע '+(k+1),gender:'m',age:'adult'})}
+ const friendsVague=/(עם חברים|עם חברות|עם החבריה|עם חבריה)/.test(t)&&!add.some(x=>/חבר/.test(x.name));
+ return{solo,add,userG,kidsVague,friendsVague,any:solo||add.length>0};}
+const VFN='מיכל שירה נועה תמר יעל מאיה רוני אביגיל הדר שני ליאור עדי נגה אורית דנה רותם שרון קרן ליה אלה אסתר רחל לאה שרה רבקה מרים חנה יפית סיגל מורן ליאת אורטל אפרת הילה ענבל מירב לימור גלית ריקי מיטל אילנה רינת סתיו טל נטע עינב שקד יובל אגם אורי טליה איילת הודיה מעיין ספיר'.split(' ');
+const VMN='יונתן דוד משה אבי אברהם יוסי יוסף דני דניאל איתי עומר אורי נועם רון גיל עידו אלון אמיר אריאל בן גיא תומר יואב איתן עמית ניר שי אסף רועי אלעד אופיר מתן ליאם אדם יהונתן אליאור שחר עוז יאיר חיים מאיר שלמה יעקב יצחק משה אהרון רפאל מיכאל גבריאל עמרי ערן שגיא'.split(' ');
+function vNameGender(n){n=String(n||'').trim();if(!n)return null;if(VMN.includes(n))return 'm';if(VFN.includes(n))return 'f';return null}
+function vUserGender(t){
+ if(/(טסות|נוסעות|יוצאות|אנחנו\s+\S*\s*חברות|עם החברות שלי|עם חברות)/.test(t))return 'f';
+ if(/אני\s+(\S+\s+)?(נוסעת|טסה|יוצאת|לוקחת|מעשנת|צריכה|אוהבת|שומרת|רוצה ל|דתייה|נשואה|אמא|מתכננת)/.test(t)||/(נוסעת|טסה|לוקחת|מעשנת|צריכה|אוהבת|יוצאת|מתכננת)(\s|$)/.test(t))return 'f';
+ if(/אני\s+(\S+\s+)?(נוסע|טס|יוצא|לוקח|מעשן|צריך|אוהב|שומר|דתי|נשוי|אבא|מתכנן)(\s|$)/.test(t))return 'm';
+ if(/(^|\s)(אישה|בחורה|נקבה|לשון נקבה|אני בת)(\s|$)/.test(t))return 'f';
+ if(/(^|\s)(גבר|בחור|זכר|לשון זכר|אני בן)(\s|$)/.test(t))return 'm';
+ return null;}
+
+/* ---- סגנון ופעילויות ---- */
+const VSTY=[[/חוף|(^|\s)(ו|ל|ב|ה|וב|ול|וה)?ים(\s|$)|ליד הים|טרופי|שיזוף|להשתזף|חופים|רביצה/,'beach',['swim']],[/בריכה|בריכות/,null,['pool']],[/שחי(י)?ה|לשחות|צלילה|שנורקל/,null,['swim']],
+ [/סקי|סנובורד|שלג|גלישה על שלג/,'ski',[]],[/גלישה|לגלוש|גלשן/,'surf',['swim']],[/טרק|טרקים|טבע|מסלולים|מסלול|הליכות|טיולים רגליים|הרים|לטייל ברגל|הייקינג|טיול רגלי/,'trek',['hike']],
+ [/נחל|מסלול מים|מפל|קיאקים|רפטינג/,null,['water']],[/(^|\s)(ו|ל|ב|ה|וב|ול|וה)?(עיר|ערים)(\s|$)|מוזיאון|מוזיאונים|אטרקציות|סיורים|לטייל בעיר|אתרים/,'city',[]],[/שופינג|קניות|קניונים|אאוטלט|לקנות/,null,['shopping']],
+ [/מסעדה|מסעדות|ארוחות|אוכל טוב|יוקרתי|ערב יוקרתי|קולינרי|(^|\s)יין(\s|$)/,null,['evening']],[/מועדון|מועדונים|מסיבות|לרקוד|חיי לילה|בליינ/,null,['club']],
+ [/חתונה|אירוע|בר מצווה|בת מצווה|ברית|כנס רשמי/,null,['formal']],[/עבודה|(^|\s)(כנס|לכנס|בכנס)(\s|$)|פגישות|פגישה|עסקים|ביזנס/,'business',['work']],[/חדר כושר|כושר|ריצה|לרוץ|אימון|אימונים/,null,['gym']],
+ [/קמפינג|אוהל|לישון בשטח|שטח/,'camping',[]],[/צימר/,'zimmer',[]],[/שייט|קרוז|ספינה/,'cruise',[]],[/מסיבת טבע|פסטיבל|טראנס/,'festival',[]],
+ [/רומנטי|ירח דבש|יום נישואין|זוגי/,'romantic',[]],[/משפחתי|עם הילדים|משפחה/,'family',[]],[/עם חברים|חבריה|חברים|חברות/,'friends',[]]];
+function vParseStyle(t){const st=new Set(),ac=new Set();VSTY.forEach(([re,s,a])=>{const mm=t.match(re);if(mm&&!vNeg(t,mm.index)){if(s)st.add(s);a.forEach(x=>ac.add(x))}});return{st:[...st],ac:[...ac]};}
+
+/* ---- כבודה וכביסה ---- */
+function vParseLug(t){if(/(טרולי|רק תיק יד|עלייה למטוס|תיק יד|קטן לעלייה)/.test(t))return'carry';if(/(תיק גב|תרמיל|תיק טיולים)/.test(t))return'backpack';if(/(ברכב|באוטו|ברכבים|באוטו שלנו|ברכב שלנו|נוסעים ברכב|נוהגים)/.test(t))return'car';if(/מזוודה|מזוודות/.test(t))return'big';return null;}
+function vParseLaundry(t){if(/(אין|בלי|לא)\s*(\S+\s*)?(מכונת כביסה|כביסה|מכבסה)/.test(t))return false;if(/(מכונת כביסה|כביסה|מכבסה|לכבס)/.test(t))return true;return null;}
+
+/* ---- העדפות ---- */
+const VPREF=[['meds',/תרופות|תרופה|כדורים|כדור |אינהלר|משאף|אינסולין|תרופות קבועות/],['smoker',/מעשן|מעשנת|מעשנים|סיגריות|סיגריה|עישון|לעשן/],['longPants',/מכנסיים ארוכים|רק ארוכים|ארוכים תמיד/],
+ ['closedShoes',/נעליים סגורות|רק סגורות/],['coldBody',/קר לי|קפוא לי|קר מהר|סובל מקור|סובלת מקור|רגיש לקור|רגישה לקור/],['hotBody',/חם לי|מזיע|מזיעה|סובל מחום|סובלת מחום|רגיש לחום|רגישה לחום/],
+ ['twice',/פעמיים ביום|מחליף בגדים|מחליפה בגדים|מתלבש פעמיים/],['minimal',/מינימלי|מינימליסט|קליל|מעט דברים|מינימום|בלי הרבה/],['glasses',/משקפיים(?! שמש)|משקפי ראייה|משקפי ראיה/],
+ ['contacts',/עדשות/],['watch',/שעון חכם|אפל ווטש|שעון/]];
+function vParsePrefs(t){const out={};VPREF.forEach(([k,re])=>{const mm=t.match(re);if(mm)out[k]=!vNeg(t,mm.index)});
+ const x={};let mm;
+ if(mm=t.match(/שומר(ת|ים)? שבת|שבת/))x.sabbath=!vNeg(t,mm.index);
+ if(mm=t.match(/כשר/))x.kosher=!vNeg(t,mm.index);
+ if(mm=t.match(/דתי|דתייה|דתיה|כיפה|צנוע|צניעות|חצאיות|חצאית|מתלבשת צנוע/))x.religious=!vNeg(t,mm.index);
+ return{prefs:out,extra:x};}
+
+/* ---- תגובות חמות ---- */
+const VWARM={GR:'איזה יופי! ים כחול, אוכל מעולה ושקיעות מטורפות 😍',TH:'וואו, תאילנד! חופים, אוכל רחוב ואנשים מקסימים 🌴',GB:'לונדון זה תמיד רעיון טוב 💂',FR:'פריז! רומנטיקה, קרואסונים ומגדל אייפל 🥐',IT:'איטליה! פסטה, גלידה ונופים משגעים 🍝',
+ US:'ארצות הברית! הכול שם ענק ומרגש 🗽',AE:'דובאי! שמש, קניות ומגדלים 🌇',NL:'אמסטרדם! תעלות, אופניים וצבעונים 🌷',DE:'גרמניה! ערים יפות ואווירה מצוינת 🥨',GE:'גאורגיה! הרים, טבע ואוכל מדהים ⛰️',ES:'ספרד! טאפאס, שמש וחוף 💃',
+ CY:'קפריסין! קרוב, שמשי ונעים ☀️',PT:'פורטוגל! חופים יפים ופסטל דה נאטה 🥮',JP:'יפן! חוויה של פעם בחיים 🗾',CZ:'פראג! עיר אגדות 🏰',HU:'בודפשט! מרחצאות וגשרים 🌉',AT:'אוסטריה! הרים ונופים 🏔️',
+ TR:'טורקיה! אוכל טוב ושווקים צבעוניים 🧿',MV:'האיים המלדיביים! גן עדן 🏝️',IN:'הודו! הרפתקה צבעונית 🐘',VN:'וייטנאם! אוכל מעולה ונופים 💚',HR:'קרואטיה! ים צלול ועיירות קסומות ⛵',MT:'מלטה! ים ושמש ☀️',
+ RO:'רומניה! טבע ירוק וטירות 🏰',BG:'בולגריה! שווה כל שקל ⛷️',CH:'שווייץ! נופי גלויה 🏔️',EG:'סיני! ים, שקט וחוף 🐠',JO:'ירדן! פטרה וואדי ראם 🐪'};
+const VIL={'אילת':'אילת! ים, שמש ומנוחה 🐠','ים המלח':'ים המלח! לצוף ולהירגע 🌅','טבריה':'הכנרת! טבע ומים 💙'};
+const VILK={'אילת':'w_eilat','ים המלח':'w_deadsea','טבריה':'w_kinneret'};
+function vWarm(d){if(!d.loc)return P('נשמע מעולה!','r_style');if(VIL[d.loc.name])return P(VIL[d.loc.name],VILK[d.loc.name]);if(d.loc.cc==='IL')return P('חופשה בארץ, איזה כיף 🇮🇱','w_IL');if(VWARM[d.loc.cc])return P(VWARM[d.loc.cc],'w_'+d.loc.cc);const r=Math.floor(Math.random()*3);return P(['איזה יופי! שמעתי שממש כיף שם 😍','וואו, נשמע מדהים ✨','איזה כיף! בטוח יהיה מושלם 🙌'][r],'w_gen'+(r+1));}
+
+/* ---- מזג אוויר בלי רינדור ---- */
+async function vWx(d){if(!d.loc||!d.date||!d.loc.lat)return;const k=wxKey(d);if(d.wx&&d.wx.key===k)return;
+ try{let wx;try{wx=await Promise.race([fetchWx(d),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),5000))])}catch(e){if(!d.loc.clim)throw e;wx=climWx(d)}
+  fitDays(d);d.wx=wx;wx.days.forEach((f,i)=>{const c=classify(f);if(c)d.days[i]=c});d.coldNights=wx.days.some(f=>f&&f.max!=null&&(f.min<10||f.max-f.min>=12));}catch(e){}}
+function vWxText(d){fitDays(d);const c={};d.days.forEach(w=>c[w]=(c[w]||0)+1);const parts=Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([w,n])=>`${n===d.days.length?'כל הימים':n===1?'יום':n+' ימים'} ${W[w].l}`);
+ let s=parts.slice(0,3).join(', ');const f=d.wx&&d.wx.days.filter(Boolean);if(f&&f.length){const mx=Math.round(Math.max(...f.map(x=>x.max))),mn=Math.round(Math.min(...f.map(x=>x.min)));s+=` (${mn}° עד ${mx}°)`}return s;}
+
+/* ---- קול: הקלטה והקראה ---- */
+const VCLIP_BASE='/media/voice/';
+const VCK=new Set(["fix_nope", "fix_what", "q_bags", "q_city", "q_custom", "q_date", "q_dest", "q_dest2", "q_extra", "q_friends", "q_gender", "q_health", "q_kids", "q_laundry", "q_name", "q_name2", "q_nights", "q_style", "q_when", "q_who", "r_added", "r_couple", "r_dates", "r_family", "r_friends", "r_got", "r_group", "r_later", "r_manual", "r_miss1", "r_miss2", "r_nodate", "r_noted", "r_ok", "r_rest", "r_skip", "r_solo", "r_style", "sum", "updated", "w_AE", "w_AT", "w_BG", "w_CH", "w_CY", "w_CZ", "w_DE", "w_EG", "w_ES", "w_FR", "w_GB", "w_GE", "w_GR", "w_HR", "w_HU", "w_IL", "w_IN", "w_IT", "w_JO", "w_JP", "w_MT", "w_MV", "w_NL", "w_PT", "w_RO", "w_TH", "w_TR", "w_US", "w_VN", "w_deadsea", "w_eilat", "w_gen1", "w_gen2", "w_gen3", "w_kinneret"]);
+const P=(s,k)=>Object.assign(new String(s),{k});
+const VV={dict:null,tts:null,rec:null,listening:false,speakOn:true,init:false,partial:''};
+async function vVoiceInit(){if(VV.init)return;VV.init=true;
+ try{if(window.claude&&claude.use){claude.use('dictation').then(d=>{if(d){VV.dict=d;d.onPartial(({text})=>{VV.partial=text;vShowPartial()});d.onFinal(({text})=>{VV.partial='';vAppendInput(text)});d.onState(({state})=>{VV.listening=state==='listening';vMicUI();if(!VV.listening)vAutoSend()})}vMicUI()}).catch(()=>{});
+  claude.use('tts').then(t=>{if(t){VV.tts=t;try{t.onState(({state})=>{VV.speaking=state==='speaking';vMicUI()})}catch(e){}if(VV.lastSpoken&&ui.chat&&ui.chat.msgs.length<=2)t.speak(VV.lastSpoken,{language:'he'}).catch(()=>{})}}).catch(()=>{})}}catch(e){}}
+function vSR(){return window.SpeechRecognition||window.webkitSpeechRecognition}
+function vCanMic(){return !!(VV.dict||vSR())}
+function vMicStart(){
+ if(VV.listening&&!VV.holding){vMicStop();return}
+ vSpeakStop();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}
+ if(VV.dict){VV.listening=true;vMicUI();VV.dict.start().catch(e=>{VV.listening=false;vMicUI();if(e&&e.code==='not_granted')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')});return}
+ const S=vSR();if(!S){toastV('הקלטה לא נתמכת כאן. אפשר להקליד, או להשתמש במיקרופון של המקלדת');return}
+ const r=new S();VV.rec=r;r.lang='he-IL';r.interimResults=true;r.continuous=false;
+ r.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(fin){VV.partial='';vAppendInput(fin)}else{VV.partial=part;vShowPartial()}};
+ r.onend=()=>{VV.listening=false;vMicUI();vAutoSend()};r.onerror=e=>{VV.listening=false;vMicUI();if(e.error==='not-allowed')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')};
+ try{r.start();VV.listening=true;vMicUI()}catch(e){}}
+function vMicStop(){try{if(VV.dict)VV.dict.stop();if(VV.rec)VV.rec.stop()}catch(e){}}
+function vAppendInput(txt){const c=ui.chat;if(!c)return;c.input=(c.input?c.input+' ':'')+txt.trim();c.heard=true;const el=document.getElementById('chatIn');if(el)el.value=c.input;vShowPartial()}
+function vShowPartial(){const el=document.getElementById('chatIn');if(el&&ui.chat)el.value=(ui.chat.input||'')+(VV.partial?(ui.chat.input?' ':'')+VV.partial:'')}
+function vAutoSend(){const c=ui.chat;if(c&&c.heard&&c.input&&c.input.trim()){c.heard=false;setTimeout(()=>vSend(),350)}}
+function vHint(){if(!vCanMic())return 'המיקרופון לא זמין כאן 🙈 כתבו למטה, או דברו דרך המיקרופון של המקלדת';if(VV.listening)return 'מקשיבה… עזבו כדי לשלוח';if(VV.speaking)return 'רגע, אני מדברת… (לחיצה עוצרת)';if(VV.short)return 'החזיקו לחוץ בזמן שמדברים 🙂';return 'לחצו והחזיקו כדי לדבר · עוזבים ונשלח';}
+function vMicUI(){const t=document.getElementById('talkBox');if(t){t.classList.toggle('listening',VV.listening);t.classList.toggle('speaking',!VV.listening&&!!VV.speaking)}
+ const h=document.getElementById('talkHint');if(h)h.textContent=vHint();const bs=document.querySelector('.talk .bars');if(bs)bs.style.color=VV.listening?'#D6336C':'var(--g)';}
+
+/* iOS: לשמוע גם כשהטלפון על שקט/רטט */
+const VSIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+function vUnmute(){}
+function vUnmuteStop(){}
+const vStrip=s=>s.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{1F1E6}-\u{1F1FF}]/gu,'').replace(/\s+/g,' ').trim();
+const VMON=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+function vSayText(t){return vStrip(String(t).replace(/\n+/g,'. ').replace(/[\u200d\u200c]/g,''))
+ .replace(/(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?/g,(m,d,mo)=>`${d} ב${VMON[+mo-1]||mo}`)
+ .replace(/־/g,'-')
+ .replace(/(\d+)°/g,'$1 מעלות').replace(/Sheket/gi,'שקט').replace(/\bAI\b/g,'איי איי')
+ .replace(/ספר\/י/g,'ספרו').replace(/לוקח\/ת/g,'לוקחים').replace(/מעשן\/ת/g,'מעשנים').replace(/אורז\/ת/g,'אורזים').replace(/את\/ה/g,'אתם').replace(/בן\/בת/g,'בן או בת')
+ .replace(/["“”]/g,'').replace(/\s*·\s*/g,', ').replace(/–/g,' עד ').replace(/\.\s*\./g,'.').replace(/\s+/g,' ').trim();}
+function vHeVoice(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/^he(-|_|$)|^iw/i.test(v.lang)&&/carmit|כרמית|google/i.test(v.name))||vs.find(v=>/^he(-|_|$)|^iw/i.test(v.lang))||null}catch(e){return null}}
+try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{VV.heVoice=vHeVoice()})}}catch(e){}
+function vPlay(ks){vSpeakStop();const a=VV.au||(VV.au=Object.assign(new Audio(),{playsInline:true,preload:'auto'}));const id=VV.qid;let i=0;
+ const nx=()=>{if(id!==VV.qid)return;if(i>=ks.length){VV.speaking=false;vMicUI();return}a.src=VCLIP_BASE+ks[i++]+'.mp3';try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}VV.speaking=true;vMicUI();const p=a.play();if(p&&p.catch)p.catch(()=>{if(id===VV.qid){VV.speaking=false;vMicUI()}})};
+ a.onended=()=>{if(id===VV.qid)setTimeout(nx,140)};a.onerror=()=>{if(id===VV.qid)nx()};nx();}
+function vSpeak(text,keys){if(!VV.speakOn)return;const ks=(keys||[]).filter(k=>VCK.has(k));if(ks.length){vPlay(ks);return}const s=vSayText(text);if(!s)return;VV.lastSpoken=s;
+ const hv=VV.heVoice||vHeVoice();
+ if(hv&&window.speechSynthesis){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang=hv.lang||'he-IL';u.voice=hv;u.rate=1.02;u.pitch=1.05;
+   u.onstart=()=>{VV.speaking=true;vMicUI()};u.onend=u.onerror=()=>{VV.speaking=false;vMicUI()};speechSynthesis.speak(u);return}catch(e){}}
+ if(VV.tts){VV.tts.speak(s,{language:'he',rate:1}).catch(()=>{});return}
+ try{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='he-IL';u.rate=1.02;u.onstart=()=>{VV.speaking=true;vMicUI()};u.onend=u.onerror=()=>{VV.speaking=false;vMicUI()};speechSynthesis.speak(u)}}catch(e){}}
+function vSpeakStop(){VV.speaking=false;VV.qid=(VV.qid||0)+1;try{if(VV.au){VV.au.pause();VV.au.onended=VV.au.onerror=null}if(VV.tts)VV.tts.stop();if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function toastV(m){toast(m);render();vAfter()}
+
+/* ---- מנוע השיחה ---- */
+const G=(c,m,f,x)=>c.gender==='f'?f:c.gender==='m'?m:(x||m+'/'+f);
+const VQ={
+ name:()=>({t:'היי! 👋 אני העוזרת של Sheket. נעבור ביחד על הטיול, ותוך כמה דקות תהיה לך רשימת אריזה מדויקת.\nאפשר לדבר איתי חופשי, כמו עם חברה.\nאיך קוראים לך?'}),
+ dest:c=>({t:`${c.name?`נעים מאוד, ${c.name}! `:''}לאן נוסעים? ✈️`,q:['יוון','לונדון','אילת','תאילנד']}),
+ city:c=>{const L=vCityList(c.d.country).slice(0,5).map(x=>x.c.name);return{t:`לאיזה מקום ב${CMAP[c.d.country].name}?`,q:L.length?[...L.slice(0,4),'עוד לא החלטתי']:[]}},
+ when:c=>({t:`מתי יוצאים, ולכמה זמן?`,q:['בעוד שבועיים לשבוע','בסופ"ש הקרוב','15/3 ל-5 לילות']}),
+ date:c=>({t:'ובאיזה תאריך יוצאים? אפשר גם בערך, למשל "תחילת אפריל"',q:['מחר','בעוד שבוע','בחודש הבא']}),
+ nights:c=>({t:'ולכמה זמן?',q:['סופ"ש','4 לילות','שבוע','שבועיים']}),
+ who:c=>({t:`מי נוסע? 👨‍👩‍👧 ${G(c,'ספר','ספרי','ספרו')} לי על כולם, גם על הילדים וגילאים`,q:['לבד','עם בן/בת הזוג','משפחה עם ילדים','עם חברים']}),
+ kids:c=>({t:'מי בדיוק נוסע? למשל: "אני, בן הזוג ושני ילדים בני 4 ו-9"',q:['אני ובן/בת הזוג ושני ילדים','אני והילדים','ילד אחד ותינוק']}),
+ friends:c=>({t:'כמה חברים נוסעים חוץ ממך?',q:['1','2','3','4']}),
+ gender:c=>({t:'שאלה קטנה כדי שהרשימה תתאים בדיוק: לרשום אותך בלשון זכר או נקבה?',q:['זכר','נקבה']}),
+ style:c=>({t:`עכשיו החלק הכיפי 😄 מה מתכננים לעשות שם? ${G(c,'ספר','ספרי','ספרו')} לי בחופשיות`,q:['חוף ובריכה','לטייל בעיר','טבע ומסלולים','מסעדות ובילויים']}),
+ bags:c=>({t:'במה אורזים? ויש שם מכונת כביסה?',q:['מזוודה גדולה','רק טרולי','תיק גב','נוסעים ברכב']}),
+ laundry:c=>({t:'ויש מכונת כביסה במקום?',q:['כן','לא']}),
+ health:c=>({t:`כמה דברים אישיים${c.d.travelers.length>1?' (עליך)':''}, כדי שלא נשכח כלום: ${G(c,'לוקח','לוקחת')} תרופות קבועות? ${G(c,'מעשן','מעשנת')}? משקפיים או עדשות?`,q:['אף אחד מהם','תרופות','משקפיים','עדשות',G(c,'מעשן','מעשנת')]}),
+ extra:c=>({t:`ועוד משהו שחשוב לדעת? למשל: קר לך מהר, תמיד מכנסיים ארוכים, ${G(c,'אורז','אורזת')} מינימלי, שומרים שבת, אוכל כשר`,q:['לא, זהו','קר לי מהר','שומרים שבת','אוכל כשר']}),
+ custom:c=>({t:`שאלה אחרונה 🙌 יש משהו ש${G(c,'אתה תמיד לוקח','את תמיד לוקחת')} שלא כולם לוקחים? (למשל כרית, ספר, קפה)`,q:['לא','כרית אישית','ספר']})
+};
+function vNewChat(){const d=newDraft();d.travelers[0].name='אני';
+ return{d,msgs:[],stage:'name',name:'',gender:null,miss:{},input:'',heard:false,busy:false,qr:[],asked:{},who:false,style:false,prefsAsked:false,extraAsked:false,customAsked:false,lugAsked:false,lugSet:false,laundrySet:false,styleSet:false,fails:{}};}
+function vBot(text,q,opts,keys,mute){const c=ui.chat;c.msgs.push({who:'bot',text,...(opts||{})});c.qr=q||[];if(!mute)vSpeak(text,keys);}
+function vNextStage(){const c=ui.chat,d=c.d;
+ if(!c.nameDone)return'name';
+ if(!d.loc&&!d.country&&!c.manualDest)return'dest';
+ if(d.country&&!d.loc&&!c.manualDest)return'city';
+ if(!d.date&&!c.noDate){return c.nightsSet?'date':'when'}
+ if(!c.nightsSet)return'nights';
+ if(!c.who)return'who';
+ if(c.kidsVague)return'kids';
+ if(c.friendsVague)return'friends';
+ if(!c.gender)return'gender';
+ if(!c.styleSet)return'style';
+ if(!c.lugSet)return'bags';
+ if(!c.laundrySet)return'laundry';
+ if(!c.prefsAsked)return'health';
+ if(!c.extraAsked)return'extra';
+ if(!c.customAsked)return'custom';
+ return'summary';}
+function vApplyGlobal(t,c){const d=c.d,ch=[];
+ // יעד
+ const S=c.stage,DEST=['dest','city','when','date','summary'].includes(S),WHEN=['dest','city','when','date','nights','summary'].includes(S),FREE=!['name','custom','health','extra'].includes(S),PREF=['health','extra','summary','style'].includes(S);
+ if(DEST){const p=vFindPlace(t);if(p){
+   if(p.type==='city'&&(!d.loc||d.loc.name!==p.name)){vSetCity(d,p.i);c.manualDest=false;ch.push('dest')}
+   else if(p.type==='country'&&(!d.loc||d.loc.cc!==p.cc)){d.country=p.cc;d.loc=null;d.dest='';d.wx=null;const L=vCityList(p.cc);if(L.length===1)vSetCity(d,L[0].i);ch.push('dest')}}}
+ // תאריכים
+ const pd=WHEN?vParseDate(t):{};if(pd.date){d.date=pd.date;c.approx=!!pd.approx;d.wx=null;ch.push('date');if(pd.wknd&&!c.nightsSet&&!vParseNights(t)){d.nights=2;fitDays(d,'mild');c.nightsSet=true}}
+ const n=pd.nights||(WHEN?vParseNights(t):null);if(n&&n<=60){d.nights=n;fitDays(d,'mild');c.nightsSet=true;d.wx=null;ch.push('nights')}
+ // מי נוסע
+ const ug=vUserGender(t);if(ug){c.gender=ug;d.travelers[0].gender=ug}
+ if(FREE){const w=vParseWho(t,c);if(w.any||w.kidsVague||w.friendsVague){
+   if(w.solo){d.travelers=[d.travelers[0]]}
+   w.add.forEach(x=>d.travelers.push({id:uid(),name:x.name,gender:x.gender,age:x.age,religious:false,prefs:{},custom:''}));
+   if(w.userG&&!c.gender){c.gender=w.userG;d.travelers[0].gender=w.userG}
+   if(w.any)c.who=true;c.kidsVague=w.kidsVague&&!w.add.some(x=>x.age!=='adult');c.friendsVague=w.friendsVague&&!w.add.length;if(w.kidsVague||w.friendsVague)c.who=true;
+   if(w.add.some(x=>x.age!=='adult')&&!d.styles.includes('family'))d.styles.push('family');
+   if(w.add.filter(x=>/חבר/.test(x.name)).length&&!d.styles.includes('friends'))d.styles.push('friends');
+   ch.push('who')}}
+ // סגנון
+ if(FREE){const s=vParseStyle(t);if(s.st.length||s.ac.length){s.st.forEach(x=>{if(!d.styles.includes(x))d.styles.push(x)});s.ac.forEach(x=>{if(!d.acts.includes(x))d.acts.push(x)});
+   if(s.st.some(x=>!['family','friends'].includes(x))||s.ac.length)c.styleSet=true;ch.push('style')}}
+ // כבודה וכביסה
+ const lg=S==='custom'?null:vParseLug(t);if(lg){d.luggage=lg;c.lugSet=true;ch.push('lug')}
+ const la=S==='custom'?null:vParseLaundry(t);if(la!=null){d.laundry=la;c.laundrySet=true;ch.push('laundry')}
+ // העדפות
+ if(PREF){const pr=vParsePrefs(t),me=d.travelers[0];
+  Object.entries(pr.prefs).forEach(([k,v])=>{me.prefs[k]=v;ch.push('pref')});
+  if(pr.extra.sabbath!=null){d.sabbath=pr.extra.sabbath;ch.push('pref')}if(pr.extra.kosher!=null){d.kosher=pr.extra.kosher;ch.push('pref')}
+  if(pr.extra.religious!=null){me.religious=pr.extra.religious;ch.push('pref')}}
+ return ch;}
+function vReact(ch,c){const d=c.d,out=[];
+ if(ch.includes('dest')){const cc=d.loc?d.loc.cc:d.country;if(cc&&c.warmedCC===cc&&d.loc)out.push(P(`מעולה, ${d.loc.name} 👌`,'r_ok'));else if(d.loc)out.push(vWarm(d));else if(d.country)out.push(VWARM[d.country]?P(VWARM[d.country],'w_'+d.country):P('איזה יופי! 😍','w_gen2'));c.warmedCC=cc}
+ if(ch.includes('date')||ch.includes('nights')){if(d.date&&c.nightsSet)out.push(P(`מעולה, מ־${fmtD(d.date)} עד ${fmtD(addD(d.date,d.nights))}, ${d.nights===1?'לילה אחד':d.nights+' לילות'}${c.approx?' (שמתי תאריך משוער, אפשר לתקן)':''} 👌`,'r_dates'));
+  else if(d.date)out.push(P(`יוצאים ב־${fmtD(d.date)}${c.approx?' (בערך)':''} 👌`,'r_noted'));else if(c.nightsSet)out.push(P(`${d.nights===1?'לילה אחד':d.nights+' לילות'}, מעולה 👌`,'r_ok'))}
+ if(ch.includes('who')&&c.who){const o=d.travelers.slice(1);out.push(c.kidsVague?P('טיול משפחתי, איזה כיף 🥰','r_family'):c.friendsVague?P('טיול עם חברים, הכי כיף 🙌','r_friends'):!o.length?P('טיול לבד, חופש מוחלט 😎','r_solo'):o.some(x=>x.age!=='adult')?P('כיף! טיול משפחתי 🥰','r_family'):o.length===1&&/זוג/.test(o[0].name)?P('איזה כיף, טיול זוגי 💕','r_couple'):P('כיף לטייל ביחד! 🙌','r_group'))}
+ if(ch.includes('style')&&c.styleSet){const L=[...d.styles.filter(x=>!['family','friends'].includes(x)).map(x=>STYLES.find(s=>s[0]===x)[1]),...d.acts.map(x=>ACTS.find(a=>a[0]===x)[1])];if(L.length)out.push(P('נשמע מושלם: '+L.slice(0,4).join(', ')+' ✨','r_style'))}
+ return out;}
+function vSend(txt){const c=ui.chat;if(!c||c.busy)return;const raw=vClean(txt!=null?txt:c.input);if(!raw)return;
+ c.input='';c.qr=[];c.msgs.push({who:'me',text:raw});c.busy=true;render();vAfter();
+ setTimeout(()=>{c.busy=false;vHandle(raw);render();vAfter()},420+Math.min(600,raw.length*8));}
+function vHandle(raw){const c=ui.chat,d=c.d,t=norm(vPre(raw)).replace(/[!?]/g,'').trim()||raw,st=c.stage;let pre=[],chAll=[];
+ const yes=VX.YES.test(t),no=VX.NO.test(t);
+ if(st==='summary'){
+  if(yes&&!/לתקן|לשנות/.test(t)){vBuild();return}
+  if(/לתקן|לשנות|טעות|לא נכון/.test(t)&&t.split(' ').length<=3){vBot('בטח! מה לתקן? אפשר להגיד למשל "בעצם 6 לילות", "גם אחי מצטרף" או "יש מכונת כביסה"',['בעצם 6 לילות','מוסיפים נוסע','אין כביסה'],null,['fix_what']);return}
+  const ch=vApplyGlobal(t,c);if(ch.length){c.stage='summary';vWx(d).then(()=>{vBot('עדכנתי ✓',null,null,null,true);vSummary(['updated']);render();vAfter()});return}
+  vBot('לא הבנתי מה לתקן 🙈 אפשר להגיד למשל "בעצם 4 לילות" או "יש מכונת כביסה". אם הכול נכון, לחצו "יאללה, לרשימה"',['יאללה, לרשימה ✓'],null,['fix_nope']);return}
+ if(st==='name'){let nm=null,m;
+  if(/^(היי|הי|שלום|אהלן|הלו|בוקר טוב|ערב טוב|מה נשמע|מה קורה)$/.test(t)&&!c.greeted){c.greeted=true;c.nameDone=false;vBot('היי! 😊 איך קוראים לך?',null,null,['q_name2']);return}
+  if(m=raw.match(/(?:קוראים לי|שמי|השם שלי|אני)\s+([א-תA-Za-z'׳"]{2,15})/))nm=m[1];
+  else if(m=raw.match(/^\s*([א-ת'׳]{2,12})\s*[,،]/))nm=m[1];
+  else if(raw.trim().split(/\s+/).length<=2&&!VX.NO.test(t))nm=raw.trim().split(/\s+/)[0];
+  if(nm&&/^(נוסע|נוסעת|טס|טסה|רוצה|צריך|צריכה|בא|באה)$/.test(nm))nm=null;
+  if(nm){c.name=nm.replace(/[^א-תA-Za-z'׳ ]/g,'');d.travelers[0].name=c.name;const g=vNameGender(c.name);if(g&&!c.gender){c.gender=g;d.travelers[0].gender=g}}c.nameDone=true;
+  c.stage='dest';const t2=c.name?t.replace(norm(c.name),' '):t;const ch=vApplyGlobal(t2,c);c.stage='name';pre=vReact(ch,c);}
+ else{
+  const ch=vApplyGlobal(t,c);chAll=ch;pre=vReact(ch,c);
+  if(st==='city'&&!ch.includes('dest')){if(/(לא החלטתי|עוד לא|לא יודע|לא יודעת|לא משנה|כל מקום|נראה)/.test(t)){const L=vCityList(d.country);if(L.length){vSetCity(d,L[0].i);pre.push(P(`אין בעיה, נתכנן לפי ${L[0].c.name} ואפשר לשנות אחר כך`,'r_later'))}}
+   else if(raw.length>1){d.loc={name:raw.trim(),cc:d.country,country:CMAP[d.country].name,manual:true,clim:(vCityList(d.country)[0]||{c:{}}).c.clim,lat:(vCityList(d.country)[0]||{c:{}}).c.lat,lon:(vCityList(d.country)[0]||{c:{}}).c.lon};d.dest=raw.trim();d.abroad=d.country!=='IL';pre.push(P('מעולה 👌','r_ok'))}}
+  if(st==='dest'&&!ch.includes('dest')){c.fails.dest=(c.fails.dest||0)+1;
+   if(c.fails.dest>=2&&raw.trim().length>1){c.manualDest=true;d.dest=raw.trim().replace(/^(ל|ב)/,'');d.loc={name:d.dest,manual:true};d.abroad=true;pre.push(P(`נתכנן ל"${d.dest}" 👍`,'r_manual'))}}
+  if((st==='when'||st==='date')&&!d.date){c.fails.date=(c.fails.date||0)+1;if(/(לא יודע|עוד לא|לא בטוח|לא סגור)/.test(t)||c.fails.date>=2){c.noDate=true;pre.push(P('אין בעיה, נתכנן בלי תאריך מדויק ואפשר להוסיף אחר כך','r_nodate'))}}
+  if(st==='nights'&&!c.nightsSet){const n=vNum(t.split(' ')[0]);if(n&&n<60){d.nights=n;fitDays(d,'mild');c.nightsSet=true;pre.push(P(`${n} לילות 👌`,'r_ok'))}}
+  if(st==='who'&&!c.who){if(/(זהו|רק אני|^אני$)/.test(t)){d.travelers=[d.travelers[0]];c.who=true}else{c.fails.who=(c.fails.who||0)+1;if(c.fails.who>=2){c.who=true;pre.push(P('אין בעיה, אפשר להוסיף נוסעים גם ברשימה עצמה','r_got'))}}}
+  if(st==='kids'&&ch.includes('who'))c.kidsVague=false;
+  if(st==='kids'&&!ch.includes('who')){const ages=(t.match(/\d{1,2}/g)||[]).map(Number).filter(x=>x<18);let n=ages.length||vNum(t.split(' ')[0])||(/(שני|שתי|זוג)/.test(t)?2:/(אחד|אחת|ילד$|ילדה$)/.test(t)?1:0);
+   const bab=/תינוק/.test(t)&&!ages.length;if(bab){d.travelers.push({id:uid(),name:'התינוק',gender:'m',age:'baby',religious:false,prefs:{},custom:''});if(n===1&&/תינוק/.test(t.split(' ')[0]))n=0}
+   for(let k=0;k<n;k++)d.travelers.push({id:uid(),name:ages[k]!=null?'ילד/ה בגיל '+ages[k]:'ילד '+(k+1),gender:'m',age:ages[k]!=null?vAgeKind(ages[k]):'kid',religious:false,prefs:{},custom:''});
+   c.kidsVague=false;if(!d.styles.includes('family'))d.styles.push('family');pre.push(n||bab?P('מעולה, הוספתי אותם 👍','r_added'):P('הבנתי 👍','r_got'))}
+  if(st==='friends'){const n=vNum(t.split(' ')[0])||(+((t.match(/\d+/)||[])[0]));if(n){for(let k=0;k<n;k++)d.travelers.push({id:uid(),name:'חבר '+(k+1),gender:'m',age:'adult',religious:false,prefs:{},custom:''})}c.friendsVague=false;pre.push(P('יאללה, טיול חבר\'ה 🙌','r_friends'))}
+  if(st==='gender'&&!c.gender){if(/נקבה|אישה|בחורה/.test(t)){c.gender='f'}else if(/זכר|גבר|בחור/.test(t)){c.gender='m'}if(c.gender)d.travelers[0].gender=c.gender}
+  if(st==='style'&&!c.styleSet){if(no||/(סתם|לא יודע|מנוחה|לנוח|רגוע|שום דבר מיוחד)/.test(t)){c.styleSet=true;if(!d.styles.length)d.styles.push(d.abroad?'city':'zimmer');pre.push(P('מנוחה זה הכי טוב 😌','r_rest'))}else{c.fails.style=(c.fails.style||0)+1;if(c.fails.style>=2){c.styleSet=true;pre.push(P('הבנתי, נשאיר את זה פתוח 👍','r_got'))}}}
+  if(st==='bags'&&!c.lugSet){c.fails.bags=(c.fails.bags||0)+1;if(c.fails.bags>=2||no){c.lugSet=true}}
+  if(st==='laundry'&&!c.laundrySet){if(yes){d.laundry=true;c.laundrySet=true}else if(no){d.laundry=false;c.laundrySet=true}else{c.laundrySet=true}}
+  if(st==='health'){c.prefsAsked=true}
+  if(st==='extra'){c.extraAsked=true}
+  if(st==='custom'){c.customAsked=true;if(!no&&raw.trim().length>1){const items=raw.replace(/^(כן|תמיד|אני תמיד לוקח|אני תמיד לוקחת|לוקח|לוקחת)[,:\s]*/,'').split(/,|\sוגם\s|\sו(?=[א-ת])/).map(x=>x.trim()).filter(x=>x.length>1);if(items.length){d.travelers[0].custom=items.join(', ');pre.push(P('רשמתי ✍️','r_noted'))}}}
+ }
+ let nx=vNextStage();
+ if(nx===st&&!chAll.length){c.miss[st]=(c.miss[st]||0)+1;if(c.miss[st]>=2&&vSkip(st)){pre.push(P('נמשיך הלאה, ואפשר לתקן הכול בסיכום 👍','r_skip'));nx=vNextStage()}else if(!pre.length)pre.push([P('לא בטוחה שהבנתי 🙂','r_miss1'),P('סליחה, לא תפסתי 🙈','r_miss2')][(c.miss[st]+1)%2])}
+ if(nx===st&&chAll.length&&!pre.length)pre.push(P('הבנתי 👍','r_got'));
+ c.stage=nx;
+ const pk=pre.map(x=>x.k).filter(Boolean);const go2=()=>{if(nx==='summary'){if(pre.length)vBot(pre.join(' '),null,null,[...pk,'sum'],true);vSummary(pk)}else{const q=VQ[nx](c);vBot((pre.length?pre.join(' ')+'\n':'')+q.t,q.q,null,[...pk,nx==='dest'&&!c.name?'q_dest2':'q_'+nx])}render();vAfter()};
+ if(d.loc&&d.loc.lat&&d.date&&!(d.wx&&d.wx.key===wxKey(d))){vWx(d).then(go2,go2)}else go2();}
+function vSkip(st){const c=ui.chat,d=c.d;switch(st){
+ case'name':c.nameDone=true;return true;
+ case'dest':if(c.manualDest)return false;c.manualDest=true;d.loc=null;d.dest='';return true;
+ case'city':{const L=vCityList(d.country);if(L.length){vSetCity(d,L[0].i);return true}c.manualDest=true;return true}
+ case'when':case'date':c.noDate=true;return true;
+ case'nights':d.nights=3;fitDays(d,'mild');c.nightsSet=true;return true;
+ case'who':c.who=true;return true;case'kids':c.kidsVague=false;return true;case'friends':c.friendsVague=false;return true;
+ case'gender':c.gender='m';return true;case'style':c.styleSet=true;return true;case'bags':c.lugSet=true;return true;case'laundry':c.laundrySet=true;return true;}
+ return false;}
+function vSummary(pre){const c=ui.chat,d=c.d;fitDays(d);
+ const trav=d.travelers.map((x,i)=>i===0?(c.name||'אני'):x.name+(x.age==='baby'&&!/תינוק/.test(x.name)?' (תינוק)':'')).join(', ');
+ const sty=[...d.styles.map(x=>STYLES.find(s=>s[0]===x)[1]),...d.acts.map(x=>ACTS.find(a=>a[0]===x)[1])];
+ const me=d.travelers[0],pr=PREFS.filter(([k])=>me.prefs[k]).map(([,l])=>l);if(d.sabbath)pr.push('שומרים שבת');if(d.kosher)pr.push('כשר');if(me.religious)pr.push(me.gender==='f'?'לבוש צנוע':'דתי');if(me.custom)pr.push(me.custom);
+ const rows=[['📍','לאן',d.loc?d.loc.name+(d.loc.country&&d.loc.country!==d.loc.name?', '+d.loc.country:''):(d.dest||'—')],
+  ['📅','מתי',d.date?`${fmtD(d.date)} עד ${fmtD(addD(d.date,d.nights))} · ${d.nights} לילות`:`${d.nights} לילות (בלי תאריך)`],
+  ['👥','מי',`${d.travelers.length===1?G(c,'רק אתה','רק את'):d.travelers.length+' נוסעים'}: ${trav}`],
+  ['🌤️','מזג אוויר',d.wx?vWxText(d):'נעים (אפשר לשנות ברשימה)'],
+  ['🎒','מה עושים',sty.length?sty.slice(0,5).join(', '):'מנוחה וטיולים'],
+  ['🧳','אורזים',`${LUG.find(l=>l[0]===d.luggage)[1]} · ${d.laundry?'יש כביסה':'בלי כביסה'}`],
+  ['⭐','אישי',pr.length?pr.join(', '):'בלי העדפות מיוחדות']];
+ c.msgs.push({who:'bot',sum:rows,text:'זה הסיכום. הכול נכון?'});c.qr=['יאללה, לרשימה ✓','לתקן משהו'];
+ vSpeak('זה הסיכום של הטיול. אם הכול נכון, לחצו יאללה לרשימה, או תגידו לי מה לתקן.',[...(pre||[]),'sum']);}
+function vBuild(){const c=ui.chat,d=c.d;vSpeakStop();vUnmuteStop();
+ d.travelers.forEach((tv,i)=>{if(!tv.name.trim())tv.name='נוסע '+(i+1)});if(c.name)d.travelers[0].name=c.name;
+ if(!d.styles.length)d.styles.push(d.abroad?'city':'zimmer');fitDays(d);
+ generate(d);store.trips.unshift(d);save();ui.tripId=d.id;ui.tab=null;ui.chat=null;go('list');toast('הרשימה מוכנה! 🎉');}
+function vAfter(){requestAnimationFrame(()=>{const m=document.querySelector('.chatwrap .msgs');if(m)m.scrollTop=m.scrollHeight});
+ const el=document.getElementById('chatIn');if(el&&ui.chat){el.value=ui.chat.input||''}vMicUI();}
+
+/* ---- מסכים ---- */
+const VI={mic:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg>',
+ send:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="transform:scaleX(-1)"><path d="M3 20.5 21 12 3 3.5l2.5 7L15 12l-9.5 1.5z"/></svg>',
+ form:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+ talk:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v3.5"/><path d="M2.5 8.5v3M21.5 8.5v3" opacity=".6"/></svg>',
+ spk:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+ spkoff:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'};
+function vHow(){return `<div class="top" style="gap:12px;justify-content:flex-start"><button class="back" data-a="home" aria-label="חזרה" style="color:var(--g)">${IC.back}</button></div>
+ <div class="pad" style="padding-top:18px"><h1>איך תרצו לתכנן את הטיול?</h1><div class="mut">שתי הדרכים מגיעות לאותה רשימה מדויקת</div></div>
+ <div class="pad how" style="padding-top:20px;padding-bottom:30px">
+  <button class="howopt ai" data-a="chatstart"><span class="howic">${VI.talk}</span><span><span class="aitag" dir="ltr">AI</span><b>שיחה קולית</b><span class="s">מספרים לי במילים שלכם, בקול או בכתב, ואני בונה את הרשימה</span></span></button>
+  <button class="howopt" data-a="formstart"><span class="howic">${VI.form}</span><span><b>מילוי פרטים</b><span class="s">5 צעדים קצרים, בוחרים מהרשימה</span></span></button>
+ </div>`;}
+function vHowSheet(){return `<div class="iosbg" data-a="howclose"></div><div class="iosal" role="dialog" aria-modal="true" aria-label="איך תרצו לתכנן את הטיול?">
+ <div class="iosh"><b>איך תרצו לתכנן את הטיול?</b><span>שתי הדרכים מגיעות לאותה רשימה מדויקת</span></div>
+ <button class="iosb ai" data-a="chatstart"><span class="howic">${VI.talk}</span><span class="iost"><span class="aitag" dir="ltr">AI</span><b>שיחה קולית</b><small>מספרים במילים שלכם, בקול או בכתב</small></span></button>
+ <button class="iosb" data-a="formstart"><span class="howic">${VI.form}</span><span class="iost"><b>מילוי פרטים</b><small>5 צעדים קצרים, בוחרים מהרשימה</small></span></button>
+ <button class="iosb cancel" data-a="howclose">ביטול</button></div>`;}
+function vChat(){const c=ui.chat;if(!c)return vHow();
+ const msgs=c.msgs.map(m=>m.sum?`<div class="msg bot sum">${m.sum.map(([i,l,v])=>`<div class="sumrow"><i>${i}</i><b>${l}</b><span>${esc(v)}</span></div>`).join('')}<div style="margin-top:8px;font-weight:700">${esc(m.text)}</div></div>`
+  :`<div class="msg ${m.who}">${esc(m.text)}</div>`).join('')+(c.busy?'<div class="typing" aria-label="מקלידה"><i></i><i></i><i></i></div>':'');
+ const qr=!c.busy&&c.qr.length?`<div class="qr">${c.qr.map((q,i)=>`<button class="${/יאללה/.test(q)?'pri':''}" data-a="chatqr" data-i="${i}">${esc(q)}</button>`).join('')}</div>`:'';
+ return `<div class="top" style="gap:10px;justify-content:space-between"><div class="row" style="gap:10px;justify-content:flex-start"><button class="back" data-a="chatback" aria-label="חזרה" style="color:var(--g)">${IC.back}</button><div><div style="font-weight:800;color:var(--gd)">תכנון בשיחה <span class="aitag" dir="ltr" style="vertical-align:2px">AI</span></div><div class="mut" style="font-size:12px">מדברים או מקלידים, איך שנוח</div></div></div>
+ <button class="spk${VV.speakOn?'':' off'}" data-a="chatspk" aria-label="${VV.speakOn?'השתקת הקראה':'הפעלת הקראה'}">${VV.speakOn?VI.spk:VI.spkoff}</button></div>
+ <div class="chatwrap"><div class="msgs" aria-live="polite">${msgs}</div>${qr}
+ <div class="talk${VV.listening?' listening':VV.speaking?' speaking':''}${vCanMic()?'':' off'}" id="talkBox">
+  <div class="talkhint" id="talkHint">${vHint()}</div>
+  <button class="orb" id="micBtn" aria-label="לחצו והחזיקו כדי לדבר"><i></i><i></i><i></i>${VI.mic}</button>
+  <div class="bars" aria-hidden="true" style="color:${VV.listening?'#D6336C':'var(--g)'}"><b></b><b></b><b></b><b></b></div>
+  <div class="typerow"><input id="chatIn" placeholder="או הקלידו כאן…" autocomplete="off" enterkeyhint="send" aria-label="התשובה שלך"><button class="cbtn" data-a="chatsend" aria-label="שליחה">${VI.send}</button></div>
+ </div></div>`;}
+Object.assign(A,{
+ new(){ui.howOpen=true;render();vAfter()},
+ howclose(){ui.howOpen=false;render();vAfter()},
+ formstart(){ui.howOpen=false;ui.draft=newDraft();ui.step=0;ui.editing=false;ui.geo={q:'',res:[]};go('wiz')},
+ chatstart(){ui.howOpen=false;vUnmute();vVoiceInit();ui.chat=vNewChat();const q=VQ.name();vBot(q.t,q.q,null,['q_name']);go('chat');vAfter();setTimeout(()=>{const el=document.getElementById('chatIn');if(el&&!vCanMic())el.focus()},400)},
+ chatback(){vSpeakStop();vMicStop();vUnmuteStop();ui.chat=null;ui.howOpen=true;go('home')},
+ chatsend(){vUnmute();vSend()},
+ chatqr(b){const c=ui.chat;const q=c&&c.qr[+b.dataset.i];if(!q)return;if(/יאללה, לרשימה/.test(q)&&c.stage==='summary'){vBuild();return}vSend(q.replace(' ✓',''))},
+ chatmic(){vMicStart()},
+ chatspk(){VV.speakOn=!VV.speakOn;if(VV.speakOn)vUnmute();if(!VV.speakOn)vSpeakStop();render();vAfter()}
+});
+function vHoldStart(e){if(!ui.chat)return;e.preventDefault();VV.short=false;
+ if(VV.speaking){vSpeakStop();VV.speaking=false;vMicUI()}
+ if(!vCanMic()){const el=document.getElementById('chatIn');if(el)el.focus();return}
+ VV.holdAt=Date.now();VV.holding=true;if(!VV.listening)vMicStart();}
+function vHoldEnd(){if(!VV.holding)return;VV.holding=false;const dt=Date.now()-(VV.holdAt||0);
+ if(dt<450&&!(ui.chat&&ui.chat.input)){VV.short=true;setTimeout(()=>{VV.short=false;vMicUI()},2500)}
+ if(ui.chat)ui.chat.heard=true;setTimeout(vMicStop,250);vMicUI();}
+app.addEventListener('pointerdown',e=>{if(e.target.closest('#micBtn'))vHoldStart(e)});
+['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,()=>vHoldEnd()));
+app.addEventListener('contextmenu',e=>{if(e.target.closest('#micBtn'))e.preventDefault()});
+app.addEventListener('input',e=>{if(e.target.id==='chatIn'&&ui.chat){ui.chat.input=e.target.value;ui.chat.heard=false}});
+app.addEventListener('keydown',e=>{if(e.target.id==='chatIn'&&e.key==='Enter'){e.preventDefault();vSend()}});
+vVoiceInit();
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.howOpen){ui.howOpen=false;render()}});
+
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||!A[b.dataset.a])return;e.preventDefault();A[b.dataset.a](b)});
 app.addEventListener('input',e=>{const el=e.target;
  if(el.dataset.f&&ui.draft){ui.draft[el.dataset.f]=el.value;if(el.dataset.f==='date'&&ui.step===0)render();}

@@ -1,6 +1,6 @@
 # Sheket (שקט)
 
-> Sheket ("שקט", Hebrew for "quiet") is a free Hebrew web app that builds a personal travel packing list. Users pick a destination, dates, trip style and travelers, and get item quantities per traveler based on the weather. Slogan: "חופשה בראש שקט" (a vacation with peace of mind). No sign-up; lists are stored only in the browser.
+> Sheket ("שקט", Hebrew for "quiet") is a free Hebrew web app that builds a personal travel packing list. Users either fill in a short 5-step form or plan by talking to a voice assistant (speech or text, in Hebrew) about the destination, dates, trip style and travelers, and get item quantities per traveler based on the weather. Slogan: "חופשה בראש שקט" (a vacation with peace of mind). No sign-up; lists are stored only in the browser.
 
 - Site: https://sheket-9a9a.web.app/
 - Language: Hebrew (Israel)
