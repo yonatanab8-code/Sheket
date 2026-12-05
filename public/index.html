@@ -1134,8 +1134,14 @@ function vBye(){const t=curTrip(),one=t&&t.travelers.length===1,f=one&&t.travele
   <a class="tellf" href="https://wa.me/?text=${encodeURIComponent(INVITE)}" target="_blank" rel="noopener">${ico('share',18)}<span>ספרו לחברים על Sheket</span></a>
   <div class="bsub" style="margin-top:22px" dir="ltr">Sheket · חופשה בראש שקט</div></div>
   <div class="foot">${ui.ret?'<button class="btn" data-a="home">חזרה לטיולים</button>':'<button class="btn alt" data-a="home">לטיולים שלי</button><button class="btn" data-a="startret">אריזה לחזור</button>'}</div>`;}
-function openTut(){if(document.querySelector('.tutov'))return;const o=document.createElement('div');o.className='tutov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','סרטון הדרכה');
-o.innerHTML='<div class="tutbox"><button class="tutx" aria-label="סגירת הסרטון">&times;</button><video src="/media/sheket-tutorial.mp4" poster="/media/sheket-tutorial.jpg" controls playsinline autoplay preload="metadata"></video></div>';
+const TUTS={form:{src:'/media/sheket-tutorial.mp4',poster:'/media/sheket-tutorial.jpg'},voice:{src:'https://d2ol7oe51mr4n9.cloudfront.net/user_30Y7vDYStTtLIkWJKQVqIsENJ7X/5d22bac7-4898-40c2-a80f-30e32deea363.mp4',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_30Y7vDYStTtLIkWJKQVqIsENJ7X/159c3662-44bb-4712-85b1-83eb67af0d7f.jpg'}};
+function vTutSheet(){return `<div class="iosbg" data-a="tutclose"></div><div class="iosal" role="dialog" aria-modal="true" aria-label="איזה סרטון הדרכה לראות?">
+ <div class="iosh"><b>איזה סרטון הדרכה לראות?</b><span>יש שתי דרכים לתכנן טיול, ולכל אחת סרטון קצר</span></div>
+ <button class="iosb ai" data-a="tutvoice"><span class="howic">${VI.talk}</span><span class="iost"><span class="aitag" dir="ltr">AI</span><b>שיחה קולית</b><small>איך מתכננים בשיחה עם העוזרת</small></span></button>
+ <button class="iosb" data-a="tutform"><span class="howic">${VI.form}</span><span class="iost"><b>מילוי פרטים</b><small>איך ממלאים את 5 הצעדים</small></span></button>
+ <button class="iosb cancel" data-a="tutclose">ביטול</button></div>`;}
+function openTut(kind){if(document.querySelector('.tutov'))return;const T=TUTS[kind]||TUTS.form;const o=document.createElement('div');o.className='tutov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','סרטון הדרכה');
+o.innerHTML='<div class="tutbox"><button class="tutx" aria-label="סגירת הסרטון">&times;</button><video src="'+T.src+'" poster="'+T.poster+'" controls playsinline autoplay preload="metadata"></video></div>';
 const close=()=>{const v=o.querySelector('video');if(v)v.pause();o.remove();document.body.style.overflow='';document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};
 o.addEventListener('click',e=>{if(e.target===o||e.target.closest('.tutx'))close()});document.addEventListener('keydown',esc);document.body.style.overflow='hidden';document.body.appendChild(o);o.querySelector('.tutx').focus()}
 let thPref='auto';try{thPref=localStorage.getItem('sheket-theme')||'auto'}catch(e){}
@@ -1170,7 +1176,7 @@ function consentBar(){let ok=false;try{ok=localStorage.getItem('sheket-consent')
 function render(){
  const v={contact:vContact,doc:vDoc,home:vHome,wiz:vWizard,list:vList,check:vCheck,share:vShare,bye:vBye,how:vHow,chat:vChat}[ui.screen]||vHome;
  const seo=document.getElementById('about');if(seo)seo.hidden=ui.screen!=='home';app.style.minHeight=ui.screen==='home'?'auto':'';
- app.innerHTML=v()+(ui.screen==='chat'?'':consentBar())+(ui.howOpen&&ui.screen!=='chat'?vHowSheet():'')+(ui.toast?`<div class="toast" role="status">${esc(ui.toast)}${ui.undo?'<button data-a="undo">ביטול</button>':''}</div>`:'');
+ app.innerHTML=v()+(ui.screen==='chat'?'':consentBar())+(ui.howOpen&&ui.screen!=='chat'?vHowSheet():'')+(ui.tutOpen&&ui.screen!=='chat'?vTutSheet():'')+(ui.toast?`<div class="toast" role="status">${esc(ui.toast)}${ui.undo?'<button data-a="undo">ביטול</button>':''}</div>`:'');
 }
 let tTimer;
 function toast(m,undo){ui.toast=m;ui.undo=undo||null;clearTimeout(tTimer);tTimer=setTimeout(()=>{ui.toast=null;ui.undo=null;render()},4000);}
@@ -1208,7 +1214,10 @@ const A={
  docback(){go(ui.docFrom||'home')},
  contact(){ui.docFrom=['doc','contact'].includes(ui.screen)?ui.docFrom:ui.screen;if(ui.contact&&ui.contact.state==='sent')ui.contact=null;go('contact')},
  consent(){ui.consent=true;try{localStorage.setItem('sheket-consent','1')}catch(e){}render()},
- tut(){openTut()},
+ tut(){ui.tutOpen=true;render()},
+ tutclose(){ui.tutOpen=false;render()},
+ tutvoice(){ui.tutOpen=false;render();openTut('voice')},
+ tutform(){ui.tutOpen=false;render();openTut('form')},
  theme(){thPref={auto:'dark',dark:'light',light:'auto'}[thPref]||'auto';try{localStorage.setItem('sheket-theme',thPref)}catch(e){}applyTheme();toast({auto:'מצב תצוגה: אוטומטי לפי הטלפון',dark:'מצב כהה',light:'מצב בהיר'}[thPref]);render()},
  style(b){const a=ui.draft.styles,k=b.dataset.k,i=a.indexOf(k);i>-1?a.splice(i,1):a.push(k);render()},
  act(b){const a=ui.draft.acts,k=b.dataset.k,i=a.indexOf(k);i>-1?a.splice(i,1):a.push(k);render()},
