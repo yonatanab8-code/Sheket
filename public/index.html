@@ -1414,18 +1414,25 @@ async function vVoiceInit(){if(VV.init)return;VV.init=true;
   claude.use('tts').then(t=>{if(t){VV.tts=t;try{t.onState(({state})=>{VV.speaking=state==='speaking';vMicUI()})}catch(e){}if(VV.lastSpoken&&ui.chat&&ui.chat.msgs.length<=2)t.speak(VV.lastSpoken,{language:'he'}).catch(()=>{})}}).catch(()=>{})}}catch(e){}}
 function vSR(){return window.SpeechRecognition||window.webkitSpeechRecognition}
 function vCanMic(){return !!(VV.dict||vSR())}
+const VIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function vMicStart(){
  if(VV.listening&&!VV.holding){vMicStop();return}
- vSpeakStop();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}
+ vSpeakStop();
  if(VV.dict){VV.listening=true;vMicUI();VV.dict.start().catch(e=>{VV.listening=false;vMicUI();if(e&&e.code==='not_granted')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')});return}
  const S=vSR();if(!S){toastV('הקלטה לא נתמכת כאן. אפשר להקליד, או להשתמש במיקרופון של המקלדת');return}
- vlog('micStart SR='+(window.SpeechRecognition?'std':'webkit')+' hadRec='+!!VV.rec);vKillRec();const r=new S();VV.rec=r;['start','audiostart','speechstart','speechend','audioend'].forEach(ev=>r.addEventListener(ev,()=>vlog('ev '+ev)));r.lang='he-IL';r.interimResults=true;r.continuous=true;
- r.onresult=e=>{vlog('result '+[...e.results].map(x=>(x.isFinal?'F:':'i:')+x[0].transcript).join('|'));if(VV.rec!==r)return;let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(fin){VV.partial='';vAppendInput(fin)}else{VV.partial=part;vShowPartial()}};
- r.onend=()=>{vlog('end holding='+VV.holding+' mine='+(VV.rec===r));if(VV.rec!==r)return;if(VV.holding){vCommitPartial();try{r.start();return}catch(e){}}VV.listening=false;vMicUI();vAutoSend()};r.onerror=e=>{vlog('error '+e.error);if(VV.rec!==r)return;if(e.error==='no-speech'||e.error==='aborted')return;VV.listening=false;vMicUI();if(e.error==='not-allowed')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')};
- VV.listening=true;vMicUI();try{r.start();vlog('start() ok')}catch(e){vlog('start() threw '+e.message);setTimeout(()=>{if(VV.rec===r)try{r.start()}catch(e2){VV.listening=false;vMicUI()}},300)}}
+ vlog('micStart srOn='+!!VV.srOn+' hadRec='+!!VV.rec+' ios='+VIOS);
+ if(!VV.rec){const r=new S();VV.rec=r;r.lang='he-IL';r.interimResults=true;r.continuous=!VIOS;
+  if(r.addEventListener)['audiostart','speechstart','speechend','audioend'].forEach(ev=>r.addEventListener(ev,()=>vlog('ev '+ev)));
+  r.onstart=()=>{VV.srOn=true;vlog('ev start')};
+  r.onresult=e=>{vlog('result '+[...e.results].map(x=>(x.isFinal?'F:':'i:')+x[0].transcript).join('|'));let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(fin){VV.partial='';vAppendInput(fin)}else{VV.partial=part;vShowPartial()}};
+  r.onend=()=>{VV.srOn=false;vlog('end holding='+VV.holding);if(VV.holding){vCommitPartial();try{r.start();return}catch(e){vlog('restart threw '+e.message)}}VV.listening=false;vMicUI();vAutoSend()};
+  r.onerror=e=>{vlog('error '+e.error);if(e.error==='not-allowed'||e.error==='service-not-allowed'){VV.holding=false;VV.listening=false;vMicUI();toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')}}}
+ const r=VV.rec;VV.listening=true;vMicUI();
+ if(VV.srOn){vlog('already running');return}
+ try{r.start();vlog('start() ok')}catch(e){vlog('start() threw '+e.message)}}
 const VDBG=/[?&]debug=1/.test(location.search);const VLOG=[];
 function vlog(m){if(!VDBG)return;VLOG.push(((performance.now()/1000)|0)+'s '+m);if(VLOG.length>14)VLOG.shift();let el=document.getElementById('vdbg');if(!el){el=document.createElement('pre');el.id='vdbg';el.style.cssText='position:fixed;top:0;left:0;right:0;z-index:999;margin:0;padding:6px 8px;background:rgba(0,0,0,.78);color:#7CFC9A;font:11px/1.35 monospace;direction:ltr;text-align:left;white-space:pre-wrap;pointer-events:none';document.body.appendChild(el)}el.textContent=navigator.userAgent.slice(0,90)+'\n'+VLOG.join('\n')}
-function vKillRec(){const o=VV.rec;VV.rec=null;if(!o)return;o.onresult=o.onend=o.onerror=null;try{o.abort()}catch(e){}}
+function vKillRec(){try{if(VV.rec&&VV.srOn)VV.rec.abort()}catch(e){}}
 function vMicStop(){try{if(VV.dict)VV.dict.stop();if(VV.rec)VV.rec.stop()}catch(e){}}
 function vAppendInput(txt){const c=ui.chat;if(!c)return;c.input=(c.input?c.input+' ':'')+txt.trim();c.heard=true;const el=document.getElementById('chatIn');if(el)el.value=c.input;vShowPartial()}
 function vShowPartial(){const el=document.getElementById('chatIn');if(el&&ui.chat)el.value=(ui.chat.input||'')+(VV.partial?(ui.chat.input?' ':'')+VV.partial:'')}
@@ -1450,7 +1457,7 @@ function vSayText(t){return vStrip(String(t).replace(/\n+/g,'. ').replace(/[\u20
 function vHeVoice(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/^he(-|_|$)|^iw/i.test(v.lang)&&/carmit|כרמית|google/i.test(v.name))||vs.find(v=>/^he(-|_|$)|^iw/i.test(v.lang))||null}catch(e){return null}}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{VV.heVoice=vHeVoice()})}}catch(e){}
 function vPlay(ks){vSpeakStop();const a=VV.au||(VV.au=Object.assign(new Audio(),{playsInline:true,preload:'auto'}));const id=VV.qid;let i=0;
- const nx=()=>{if(id!==VV.qid)return;if(i>=ks.length){VV.speaking=false;vMicUI();return}a.src=VCLIP_BASE+ks[i++]+'.mp3';try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}VV.speaking=true;vMicUI();const p=a.play();if(p&&p.catch)p.catch(()=>{if(id===VV.qid){VV.speaking=false;vMicUI()}})};
+ const nx=()=>{if(id!==VV.qid)return;if(i>=ks.length){VV.speaking=false;vMicUI();return}a.src=VCLIP_BASE+ks[i++]+'.mp3';VV.speaking=true;vMicUI();const p=a.play();if(p&&p.catch)p.catch(()=>{if(id===VV.qid){VV.speaking=false;vMicUI()}})};
  a.onended=()=>{if(id===VV.qid)setTimeout(nx,140)};a.onerror=()=>{if(id===VV.qid)nx()};nx();}
 function vSpeak(text,keys){if(!VV.speakOn)return;const ks=(keys||[]).filter(k=>VCK.has(k));if(ks.length){vPlay(ks);return}const s=vSayText(text);if(!s)return;VV.lastSpoken=s;
  const hv=VV.heVoice||vHeVoice();
