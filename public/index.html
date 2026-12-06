@@ -1414,6 +1414,8 @@ async function vVoiceInit(){if(VV.init)return;VV.init=true;
   claude.use('tts').then(t=>{if(t){VV.tts=t;try{t.onState(({state})=>{VV.speaking=state==='speaking';vMicUI()})}catch(e){}if(VV.lastSpoken&&ui.chat&&ui.chat.msgs.length<=2)t.speak(VV.lastSpoken,{language:'he'}).catch(()=>{})}}).catch(()=>{})}}catch(e){}}
 function vSR(){return window.SpeechRecognition||window.webkitSpeechRecognition}
 function vCanMic(){return !!(VV.dict||vSR())}
+function vAS(t){try{if(navigator.audioSession){if(navigator.audioSession.type!==t)navigator.audioSession.type=t;vlog('audioSession='+navigator.audioSession.type)}else vlog('no audioSession')}catch(e){vlog('as err '+e.message)}}
+function vReleaseAu(){const a=VV.au;if(!a)return;try{a.pause();a.removeAttribute('src');a.load()}catch(e){}}
 const VIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function vMicStart(){
  if(VV.listening&&!VV.holding){vMicStop();return}
@@ -1427,7 +1429,7 @@ function vMicStart(){
   r.onresult=e=>{vlog('result '+[...e.results].map(x=>(x.isFinal?'F:':'i:')+x[0].transcript).join('|'));let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(fin){VV.partial='';vAppendInput(fin)}else{VV.partial=part;vShowPartial()}};
   r.onend=()=>{VV.srOn=false;vlog('end holding='+VV.holding);if(VV.holding){vCommitPartial();try{r.start();return}catch(e){vlog('restart threw '+e.message)}}VV.listening=false;vMicUI();vAutoSend()};
   r.onerror=e=>{vlog('error '+e.error);if(e.error==='not-allowed'||e.error==='service-not-allowed'){VV.holding=false;VV.listening=false;vMicUI();toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')}}}
- const r=VV.rec;VV.listening=true;vMicUI();
+ const r=VV.rec;VV.listening=true;vMicUI();vReleaseAu();vAS('play-and-record');
  if(VV.srOn){vlog('already running');return}
  try{r.start();vlog('start() ok')}catch(e){vlog('start() threw '+e.message)}}
 const VDBG=/[?&]debug=1/.test(location.search);const VLOG=[];
@@ -1657,8 +1659,8 @@ Object.assign(A,{
  new(){ui.howOpen=true;render();vAfter()},
  howclose(){ui.howOpen=false;render();vAfter()},
  formstart(){ui.howOpen=false;ui.draft=newDraft();ui.step=0;ui.editing=false;ui.geo={q:'',res:[]};go('wiz')},
- chatstart(){ui.howOpen=false;vUnmute();vVoiceInit();ui.chat=vNewChat();const q=VQ.name();vBot(q.t,q.q,null,['q_name']);go('chat');vAfter();setTimeout(()=>{const el=document.getElementById('chatIn');if(el&&!vCanMic())el.focus()},400)},
- chatback(){vSpeakStop();vMicStop();vUnmuteStop();ui.chat=null;ui.howOpen=true;go('home')},
+ chatstart(){ui.howOpen=false;vAS('play-and-record');vUnmute();vVoiceInit();ui.chat=vNewChat();const q=VQ.name();vBot(q.t,q.q,null,['q_name']);go('chat');vAfter();setTimeout(()=>{const el=document.getElementById('chatIn');if(el&&!vCanMic())el.focus()},400)},
+ chatback(){vSpeakStop();vMicStop();vAS('auto');vUnmuteStop();ui.chat=null;ui.howOpen=true;go('home')},
  chatsend(){vUnmute();vSend()},
  chatqr(b){const c=ui.chat;const q=c&&c.qr[+b.dataset.i];if(!q)return;if(/יאללה, לרשימה/.test(q)&&c.stage==='summary'){vBuild();return}vSend(q.replace(' ✓',''))},
  chatmic(){vMicStart()},
