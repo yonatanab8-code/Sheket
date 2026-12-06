@@ -238,6 +238,7 @@ details.prefs summary{cursor:pointer;color:var(--g);font-weight:700;font-size:14
 .aitag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:#D6336C;border-radius:6px;padding:1px 7px;margin-bottom:4px}
 .chatscr{position:fixed;left:0;right:0;top:0;margin:0 auto;max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);z-index:20;overflow:hidden}
 .chatscr>.top{flex:none}
+.talk.kbdm{padding-bottom:max(86px,calc(env(safe-area-inset-bottom) + 70px))}.talk.kbdm .talkhint{font-size:13px}.chatscr.kb .talk.kbdm .talkhint{display:none}
 html.chatlock,html.chatlock body{overflow:hidden;overscroll-behavior:none;height:100%}
 .chatscr .msgs{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .chatwrap{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
@@ -1452,7 +1453,7 @@ function vAppendInput(txt){const c=ui.chat;if(!c)return;c.input=(c.input?c.input
 function vShowPartial(){const el=document.getElementById('chatIn');if(el&&ui.chat)el.value=(ui.chat.input||'')+(VV.partial?(ui.chat.input?' ':'')+VV.partial:'')}
 function vCommitPartial(){const p=(VV.partial||'').trim();VV.partial='';if(p&&ui.chat){ui.chat.input=(ui.chat.input?ui.chat.input+' ':'')+p}}
 function vAutoSend(){const c=ui.chat;vlog('autoSend heard='+(c&&c.heard)+' input='+(c&&c.input)+' partial='+VV.partial);if(c&&c.heard)vCommitPartial();if(c&&c.heard&&c.input&&c.input.trim()){c.heard=false;setTimeout(()=>vSend(),350)}}
-function vHint(){if(vKbd())return 'לחצו כאן, ואז על 🎤 במקלדת ודברו · מסיימים ב״שלח״';if(!vCanMic())return 'המיקרופון לא זמין כאן 🙈 כתבו למטה, או דברו דרך המיקרופון של המקלדת';if(VV.listening)return 'מקשיבה… עזבו כדי לשלוח';if(VV.speaking)return 'רגע, אני מדברת… (לחיצה עוצרת)';if(VV.short)return 'החזיקו לחוץ בזמן שמדברים 🙂';return 'לחצו והחזיקו כדי לדבר · עוזבים ונשלח';}
+function vHint(){if(vKbd())return 'לדיבור: לחצו על השורה למטה ואז על 🎤 במקלדת';if(!vCanMic())return 'המיקרופון לא זמין כאן 🙈 כתבו למטה, או דברו דרך המיקרופון של המקלדת';if(VV.listening)return 'מקשיבה… עזבו כדי לשלוח';if(VV.speaking)return 'רגע, אני מדברת… (לחיצה עוצרת)';if(VV.short)return 'החזיקו לחוץ בזמן שמדברים 🙂';return 'לחצו והחזיקו כדי לדבר · עוזבים ונשלח';}
 function vMicUI(){const t=document.getElementById('talkBox');if(t){t.classList.toggle('listening',VV.listening);t.classList.toggle('speaking',!VV.listening&&!!VV.speaking)}
  const h=document.getElementById('talkHint');if(h)h.textContent=vHint();const bs=document.querySelector('.talk .bars');if(bs)bs.style.color=VV.listening?'#D6336C':'var(--g)';}
 
@@ -1668,11 +1669,11 @@ function vChat(){const c=ui.chat;if(!c)return vHow();
  return `<div class="chatscr"><div class="top" style="gap:10px;justify-content:space-between"><div class="row" style="gap:10px;justify-content:flex-start"><button class="back" data-a="chatback" aria-label="חזרה" style="color:var(--g)">${IC.back}</button><div><div style="font-weight:800;color:var(--gd)">תכנון בשיחה <span class="aitag" dir="ltr" style="vertical-align:2px">AI</span></div><div class="mut" style="font-size:12px">מדברים או מקלידים, איך שנוח</div></div></div>
  <button class="spk${VV.speakOn?'':' off'}" data-a="chatspk" aria-label="${VV.speakOn?'השתקת הקראה':'הפעלת הקראה'}">${VV.speakOn?VI.spk:VI.spkoff}</button></div>
  <div class="chatwrap"><div class="msgs" aria-live="polite">${msgs}</div>${qr}
- <div class="talk${VV.listening?' listening':VV.speaking?' speaking':''}${vCanMic()||vKbd()?'':' off'}" id="talkBox">
+ <div class="talk${VV.listening?' listening':VV.speaking?' speaking':''}${vKbd()?' kbdm':vCanMic()?'':' off'}" id="talkBox">
   <div class="talkhint" id="talkHint">${vHint()}</div>
-  <button class="orb" id="micBtn" aria-label="לחצו והחזיקו כדי לדבר"><i></i><i></i><i></i>${VI.mic}</button>
-  <div class="bars" aria-hidden="true" style="color:${VV.listening?'#D6336C':'var(--g)'}"><b></b><b></b><b></b><b></b></div>
-  <div class="typerow"><input id="chatIn" placeholder="או הקלידו כאן…" autocomplete="off" enterkeyhint="send" aria-label="התשובה שלך"><button class="cbtn" data-a="chatsend" aria-label="שליחה">${VI.send}</button></div>
+  ${vKbd()?'':`<button class="orb" id="micBtn" aria-label="לחצו והחזיקו כדי לדבר"><i></i><i></i><i></i>${VI.mic}</button>
+  <div class="bars" aria-hidden="true" style="color:${VV.listening?'#D6336C':'var(--g)'}"><b></b><b></b><b></b><b></b></div>`}
+  <div class="typerow"><input id="chatIn" placeholder="${vKbd()?'כתבו או דברו כאן…':'או הקלידו כאן…'}" autocomplete="off" enterkeyhint="send" aria-label="התשובה שלך"><button class="cbtn" data-a="chatsend" aria-label="שליחה">${VI.send}</button></div>
  </div></div></div>`;}
 Object.assign(A,{
  new(){ui.howOpen=true;render();vAfter()},
