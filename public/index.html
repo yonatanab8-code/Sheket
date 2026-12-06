@@ -1634,10 +1634,11 @@ function vBuild(){const c=ui.chat,d=c.d;document.documentElement.classList.remov
  d.travelers.forEach((tv,i)=>{if(!tv.name.trim())tv.name='נוסע '+(i+1)});if(c.name)d.travelers[0].name=c.name;
  if(!d.styles.length)d.styles.push(d.abroad?'city':'zimmer');fitDays(d);
  generate(d);store.trips.unshift(d);save();ui.tripId=d.id;ui.tab=null;ui.chat=null;go('list');toast('הרשימה מוכנה! 🎉');}
-let vVPf=0,vVPh=0;
+let vVPf=0,vVPh=0,vVPmax=0;
+window.addEventListener('orientationchange',()=>{vVPmax=0});
 function vVP(){if(vVPf)return;vVPf=requestAnimationFrame(()=>{vVPf=0;const el=document.querySelector('.chatscr'),v=window.visualViewport;document.documentElement.classList.toggle('chatlock',!!el);if(!el||!v)return;
- const kb=window.innerHeight-v.height>140;el.classList.toggle('kb',kb);
- if(kb){const h=Math.round(v.height),t=Math.round(v.offsetTop);if(el.style.height!==h+'px')el.style.height=h+'px';if(el.style.top!==t+'px')el.style.top=t+'px'}else{el.style.height='';el.style.top=''}
+ vVPmax=Math.max(vVPmax,v.height,window.innerHeight*0.6|0);const kb=vVPmax-v.height>140;el.classList.toggle('kb',kb);
+ const h=Math.round(v.height),t=Math.max(0,Math.round(v.offsetTop));if(el.style.height!==h+'px')el.style.height=h+'px';if(el.style.top!==t+'px')el.style.top=t+'px';
  if(Math.abs(v.height-vVPh)>40){vVPh=v.height;const m=el.querySelector('.msgs');if(m)m.scrollTop=m.scrollHeight}})}
 if(window.visualViewport){visualViewport.addEventListener('resize',vVP);visualViewport.addEventListener('scroll',vVP)}
 document.addEventListener('focusin',()=>{setTimeout(vVP,60);setTimeout(vVP,350)});document.addEventListener('focusout',()=>setTimeout(vVP,350));
