@@ -238,6 +238,8 @@ details.prefs summary{cursor:pointer;color:var(--g);font-weight:700;font-size:14
 .aitag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:#D6336C;border-radius:6px;padding:1px 7px;margin-bottom:4px}
 .chatscr{position:fixed;left:0;right:0;top:0;margin:0 auto;max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);z-index:20;overflow:hidden}
 .chatscr>.top{flex:none}
+html.chatlock,html.chatlock body{overflow:hidden;overscroll-behavior:none;height:100%}
+.chatscr .msgs{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .chatwrap{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
 .chatscr.kb .talk{padding-bottom:10px;gap:6px}.chatscr.kb .talk .orb,.chatscr.kb .talk .bars,.chatscr.kb .talkhint{display:none}.chatscr.kb .qr{max-height:22vh}
 .chatwrap .msgs{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:14px}
@@ -1627,11 +1629,15 @@ function vSummary(pre){const c=ui.chat,d=c.d;fitDays(d);
   ['⭐','אישי',pr.length?pr.join(', '):'בלי העדפות מיוחדות']];
  c.msgs.push({who:'bot',sum:rows,text:'זה הסיכום. הכול נכון?'});c.qr=['יאללה, לרשימה ✓','לתקן משהו'];
  vSpeak('זה הסיכום של הטיול. אם הכול נכון, לחצו יאללה לרשימה, או תגידו לי מה לתקן.',[...(pre||[]),'sum']);}
-function vBuild(){const c=ui.chat,d=c.d;vSpeakStop();vUnmuteStop();vMicStop();vMicClose();
+function vBuild(){const c=ui.chat,d=c.d;document.documentElement.classList.remove('chatlock');vSpeakStop();vUnmuteStop();vMicStop();vMicClose();
  d.travelers.forEach((tv,i)=>{if(!tv.name.trim())tv.name='נוסע '+(i+1)});if(c.name)d.travelers[0].name=c.name;
  if(!d.styles.length)d.styles.push(d.abroad?'city':'zimmer');fitDays(d);
  generate(d);store.trips.unshift(d);save();ui.tripId=d.id;ui.tab=null;ui.chat=null;go('list');toast('הרשימה מוכנה! 🎉');}
-function vVP(){const el=document.querySelector('.chatscr'),v=window.visualViewport;if(!el||!v)return;el.style.height=v.height+'px';el.style.top=v.offsetTop+'px';el.classList.toggle('kb',window.innerHeight-v.height>140);const m=el.querySelector('.msgs');if(m)m.scrollTop=m.scrollHeight}
+let vVPf=0,vVPh=0;
+function vVP(){if(vVPf)return;vVPf=requestAnimationFrame(()=>{vVPf=0;const el=document.querySelector('.chatscr'),v=window.visualViewport;document.documentElement.classList.toggle('chatlock',!!el);if(!el||!v)return;
+ const kb=window.innerHeight-v.height>140;el.classList.toggle('kb',kb);
+ if(kb){const h=Math.round(v.height),t=Math.round(v.offsetTop);if(el.style.height!==h+'px')el.style.height=h+'px';if(el.style.top!==t+'px')el.style.top=t+'px'}else{el.style.height='';el.style.top=''}
+ if(Math.abs(v.height-vVPh)>40){vVPh=v.height;const m=el.querySelector('.msgs');if(m)m.scrollTop=m.scrollHeight}})}
 if(window.visualViewport){visualViewport.addEventListener('resize',vVP);visualViewport.addEventListener('scroll',vVP)}
 document.addEventListener('focusin',()=>{setTimeout(vVP,60);setTimeout(vVP,350)});document.addEventListener('focusout',()=>setTimeout(vVP,350));
 function vAfter(){vVP();requestAnimationFrame(()=>{const m=document.querySelector('.chatwrap .msgs');if(m)m.scrollTop=m.scrollHeight});
@@ -1673,7 +1679,7 @@ Object.assign(A,{
  howclose(){ui.howOpen=false;render();vAfter()},
  formstart(){ui.howOpen=false;ui.draft=newDraft();ui.step=0;ui.editing=false;ui.geo={q:'',res:[]};go('wiz')},
  chatstart(){ui.howOpen=false;if(VCFG.as==='par')vAS('play-and-record');vMicOpen();vUnmute();vVoiceInit();ui.chat=vNewChat();const q=VQ.name();vBot(q.t,q.q,null,['q_name']);go('chat');vAfter();setTimeout(()=>{const el=document.getElementById('chatIn');if(el&&!vCanMic())el.focus()},400)},
- chatback(){vSpeakStop();vMicStop();vMicClose();if(VCFG.as)vAS('auto');vUnmuteStop();ui.chat=null;ui.howOpen=true;go('home')},
+ chatback(){vSpeakStop();document.documentElement.classList.remove('chatlock');vMicStop();vMicClose();if(VCFG.as)vAS('auto');vUnmuteStop();ui.chat=null;ui.howOpen=true;go('home')},
  chatsend(){vUnmute();vSend()},
  chatqr(b){const c=ui.chat;const q=c&&c.qr[+b.dataset.i];if(!q)return;if(/יאללה, לרשימה/.test(q)&&c.stage==='summary'){vBuild();return}vSend(q.replace(' ✓',''))},
  chatmic(){vMicStart()},
