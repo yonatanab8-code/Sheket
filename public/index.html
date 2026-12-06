@@ -1419,10 +1419,11 @@ function vMicStart(){
  vSpeakStop();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}
  if(VV.dict){VV.listening=true;vMicUI();VV.dict.start().catch(e=>{VV.listening=false;vMicUI();if(e&&e.code==='not_granted')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')});return}
  const S=vSR();if(!S){toastV('הקלטה לא נתמכת כאן. אפשר להקליד, או להשתמש במיקרופון של המקלדת');return}
- const r=new S();VV.rec=r;r.lang='he-IL';r.interimResults=true;r.continuous=true;
- r.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(fin){VV.partial='';vAppendInput(fin)}else{VV.partial=part;vShowPartial()}};
- r.onend=()=>{if(VV.holding&&VV.rec===r){vCommitPartial();try{r.start();return}catch(e){}}VV.listening=false;vMicUI();vAutoSend()};r.onerror=e=>{VV.listening=false;vMicUI();if(e.error==='not-allowed')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')};
- try{r.start();VV.listening=true;vMicUI()}catch(e){}}
+ vKillRec();const r=new S();VV.rec=r;r.lang='he-IL';r.interimResults=true;r.continuous=true;
+ r.onresult=e=>{if(VV.rec!==r)return;let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(fin){VV.partial='';vAppendInput(fin)}else{VV.partial=part;vShowPartial()}};
+ r.onend=()=>{if(VV.rec!==r)return;if(VV.holding){vCommitPartial();try{r.start();return}catch(e){}}VV.listening=false;vMicUI();vAutoSend()};r.onerror=e=>{if(VV.rec!==r)return;if(e.error==='no-speech'||e.error==='aborted')return;VV.listening=false;vMicUI();if(e.error==='not-allowed')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')};
+ VV.listening=true;vMicUI();try{r.start()}catch(e){setTimeout(()=>{if(VV.rec===r)try{r.start()}catch(e2){VV.listening=false;vMicUI()}},300)}}
+function vKillRec(){const o=VV.rec;VV.rec=null;if(!o)return;o.onresult=o.onend=o.onerror=null;try{o.abort()}catch(e){}}
 function vMicStop(){try{if(VV.dict)VV.dict.stop();if(VV.rec)VV.rec.stop()}catch(e){}}
 function vAppendInput(txt){const c=ui.chat;if(!c)return;c.input=(c.input?c.input+' ':'')+txt.trim();c.heard=true;const el=document.getElementById('chatIn');if(el)el.value=c.input;vShowPartial()}
 function vShowPartial(){const el=document.getElementById('chatIn');if(el&&ui.chat)el.value=(ui.chat.input||'')+(VV.partial?(ui.chat.input?' ':'')+VV.partial:'')}
@@ -1657,13 +1658,13 @@ Object.assign(A,{
 function vHoldStart(e){if(!ui.chat)return;e.preventDefault();VV.short=false;
  if(VV.speaking){vSpeakStop();VV.speaking=false;vMicUI()}
  if(!vCanMic()){const el=document.getElementById('chatIn');if(el)el.focus();return}
- VV.holdAt=Date.now();VV.holding=true;if(!VV.listening)vMicStart();}
+ VV.holdAt=Date.now();VV.holding=true;if(ui.chat)ui.chat.heard=false;if(!VV.dict||!VV.listening)vMicStart();}
 function vHoldEnd(){if(!VV.holding)return;VV.holding=false;const dt=Date.now()-(VV.holdAt||0);
  if(dt<450&&!(ui.chat&&ui.chat.input)){VV.short=true;setTimeout(()=>{VV.short=false;vMicUI()},2500)}
  if(ui.chat)ui.chat.heard=true;vMicUI();
  if(!VV.listening){vAutoSend();return}
  setTimeout(vMicStop,300);
- setTimeout(()=>{if(ui.chat&&ui.chat.heard&&!VV.holding){vMicStop();VV.listening=false;vMicUI();vAutoSend()}},2200);}
+ setTimeout(()=>{if(ui.chat&&ui.chat.heard&&!VV.holding){vMicStop();vKillRec();VV.listening=false;vMicUI();vAutoSend()}},2200);}
 app.addEventListener('pointerdown',e=>{if(e.target.closest('#micBtn'))vHoldStart(e)});
 ['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,()=>vHoldEnd()));
 app.addEventListener('contextmenu',e=>{if(e.target.closest('#micBtn'))e.preventDefault()});
