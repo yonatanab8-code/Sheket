@@ -1419,14 +1419,15 @@ function vMicStart(){
  vSpeakStop();try{if(navigator.audioSession)navigator.audioSession.type='auto'}catch(e){}
  if(VV.dict){VV.listening=true;vMicUI();VV.dict.start().catch(e=>{VV.listening=false;vMicUI();if(e&&e.code==='not_granted')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')});return}
  const S=vSR();if(!S){toastV('הקלטה לא נתמכת כאן. אפשר להקליד, או להשתמש במיקרופון של המקלדת');return}
- const r=new S();VV.rec=r;r.lang='he-IL';r.interimResults=true;r.continuous=false;
+ const r=new S();VV.rec=r;r.lang='he-IL';r.interimResults=true;r.continuous=true;
  r.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(fin){VV.partial='';vAppendInput(fin)}else{VV.partial=part;vShowPartial()}};
- r.onend=()=>{VV.listening=false;vMicUI();vAutoSend()};r.onerror=e=>{VV.listening=false;vMicUI();if(e.error==='not-allowed')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')};
+ r.onend=()=>{if(VV.holding&&VV.rec===r){vCommitPartial();try{r.start();return}catch(e){}}VV.listening=false;vMicUI();vAutoSend()};r.onerror=e=>{VV.listening=false;vMicUI();if(e.error==='not-allowed')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')};
  try{r.start();VV.listening=true;vMicUI()}catch(e){}}
 function vMicStop(){try{if(VV.dict)VV.dict.stop();if(VV.rec)VV.rec.stop()}catch(e){}}
 function vAppendInput(txt){const c=ui.chat;if(!c)return;c.input=(c.input?c.input+' ':'')+txt.trim();c.heard=true;const el=document.getElementById('chatIn');if(el)el.value=c.input;vShowPartial()}
 function vShowPartial(){const el=document.getElementById('chatIn');if(el&&ui.chat)el.value=(ui.chat.input||'')+(VV.partial?(ui.chat.input?' ':'')+VV.partial:'')}
-function vAutoSend(){const c=ui.chat;if(c&&c.heard&&c.input&&c.input.trim()){c.heard=false;setTimeout(()=>vSend(),350)}}
+function vCommitPartial(){const p=(VV.partial||'').trim();VV.partial='';if(p&&ui.chat){ui.chat.input=(ui.chat.input?ui.chat.input+' ':'')+p}}
+function vAutoSend(){const c=ui.chat;if(c&&c.heard)vCommitPartial();if(c&&c.heard&&c.input&&c.input.trim()){c.heard=false;setTimeout(()=>vSend(),350)}}
 function vHint(){if(!vCanMic())return 'המיקרופון לא זמין כאן 🙈 כתבו למטה, או דברו דרך המיקרופון של המקלדת';if(VV.listening)return 'מקשיבה… עזבו כדי לשלוח';if(VV.speaking)return 'רגע, אני מדברת… (לחיצה עוצרת)';if(VV.short)return 'החזיקו לחוץ בזמן שמדברים 🙂';return 'לחצו והחזיקו כדי לדבר · עוזבים ונשלח';}
 function vMicUI(){const t=document.getElementById('talkBox');if(t){t.classList.toggle('listening',VV.listening);t.classList.toggle('speaking',!VV.listening&&!!VV.speaking)}
  const h=document.getElementById('talkHint');if(h)h.textContent=vHint();const bs=document.querySelector('.talk .bars');if(bs)bs.style.color=VV.listening?'#D6336C':'var(--g)';}
@@ -1659,7 +1660,10 @@ function vHoldStart(e){if(!ui.chat)return;e.preventDefault();VV.short=false;
  VV.holdAt=Date.now();VV.holding=true;if(!VV.listening)vMicStart();}
 function vHoldEnd(){if(!VV.holding)return;VV.holding=false;const dt=Date.now()-(VV.holdAt||0);
  if(dt<450&&!(ui.chat&&ui.chat.input)){VV.short=true;setTimeout(()=>{VV.short=false;vMicUI()},2500)}
- if(ui.chat)ui.chat.heard=true;setTimeout(vMicStop,250);vMicUI();}
+ if(ui.chat)ui.chat.heard=true;vMicUI();
+ if(!VV.listening){vAutoSend();return}
+ setTimeout(vMicStop,300);
+ setTimeout(()=>{if(ui.chat&&ui.chat.heard&&!VV.holding){vMicStop();VV.listening=false;vMicUI();vAutoSend()}},2200);}
 app.addEventListener('pointerdown',e=>{if(e.target.closest('#micBtn'))vHoldStart(e)});
 ['pointerup','pointercancel'].forEach(ev=>window.addEventListener(ev,()=>vHoldEnd()));
 app.addEventListener('contextmenu',e=>{if(e.target.closest('#micBtn'))e.preventDefault()});
