@@ -236,7 +236,10 @@ details.prefs summary{cursor:pointer;color:var(--g);font-weight:700;font-size:14
 .howopt.ai{border-color:var(--g);background:linear-gradient(135deg,var(--card),rgba(43,138,62,.07))}
 .howopt.ai .howic{background:var(--g);color:#fff}
 .aitag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:#D6336C;border-radius:6px;padding:1px 7px;margin-bottom:4px}
-.chatwrap{display:flex;flex-direction:column;height:calc(100vh - 72px);height:calc(100dvh - 72px);overflow:hidden}
+.chatscr{position:fixed;left:0;right:0;top:0;margin:0 auto;max-width:520px;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);z-index:20;overflow:hidden}
+.chatscr>.top{flex:none}
+.chatwrap{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+.chatscr.kb .talk{padding-bottom:10px;gap:6px}.chatscr.kb .talk .orb,.chatscr.kb .talk .bars,.chatscr.kb .talkhint{display:none}.chatscr.kb .qr{max-height:22vh}
 .chatwrap .msgs{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:14px}
 .chatwrap .qr{flex:none;max-height:30vh;overflow-y:auto}
 .msgs{flex:1;display:flex;flex-direction:column;gap:10px;padding:14px 16px 8px}
@@ -1628,7 +1631,10 @@ function vBuild(){const c=ui.chat,d=c.d;vSpeakStop();vUnmuteStop();vMicStop();vM
  d.travelers.forEach((tv,i)=>{if(!tv.name.trim())tv.name='נוסע '+(i+1)});if(c.name)d.travelers[0].name=c.name;
  if(!d.styles.length)d.styles.push(d.abroad?'city':'zimmer');fitDays(d);
  generate(d);store.trips.unshift(d);save();ui.tripId=d.id;ui.tab=null;ui.chat=null;go('list');toast('הרשימה מוכנה! 🎉');}
-function vAfter(){requestAnimationFrame(()=>{const m=document.querySelector('.chatwrap .msgs');if(m)m.scrollTop=m.scrollHeight});
+function vVP(){const el=document.querySelector('.chatscr'),v=window.visualViewport;if(!el||!v)return;el.style.height=v.height+'px';el.style.top=v.offsetTop+'px';el.classList.toggle('kb',window.innerHeight-v.height>140);const m=el.querySelector('.msgs');if(m)m.scrollTop=m.scrollHeight}
+if(window.visualViewport){visualViewport.addEventListener('resize',vVP);visualViewport.addEventListener('scroll',vVP)}
+document.addEventListener('focusin',()=>{setTimeout(vVP,60);setTimeout(vVP,350)});document.addEventListener('focusout',()=>setTimeout(vVP,350));
+function vAfter(){vVP();requestAnimationFrame(()=>{const m=document.querySelector('.chatwrap .msgs');if(m)m.scrollTop=m.scrollHeight});
  const el=document.getElementById('chatIn');if(el&&ui.chat){el.value=ui.chat.input||''}vMicUI();}
 
 /* ---- מסכים ---- */
@@ -1653,7 +1659,7 @@ function vChat(){const c=ui.chat;if(!c)return vHow();
  const msgs=c.msgs.map(m=>m.sum?`<div class="msg bot sum">${m.sum.map(([i,l,v])=>`<div class="sumrow"><i>${i}</i><b>${l}</b><span>${esc(v)}</span></div>`).join('')}<div style="margin-top:8px;font-weight:700">${esc(m.text)}</div></div>`
   :`<div class="msg ${m.who}">${esc(m.text)}</div>`).join('')+(c.busy?'<div class="typing" aria-label="מקלידה"><i></i><i></i><i></i></div>':'');
  const qr=!c.busy&&c.qr.length?`<div class="qr">${c.qr.map((q,i)=>`<button class="${/יאללה/.test(q)?'pri':''}" data-a="chatqr" data-i="${i}">${esc(q)}</button>`).join('')}</div>`:'';
- return `<div class="top" style="gap:10px;justify-content:space-between"><div class="row" style="gap:10px;justify-content:flex-start"><button class="back" data-a="chatback" aria-label="חזרה" style="color:var(--g)">${IC.back}</button><div><div style="font-weight:800;color:var(--gd)">תכנון בשיחה <span class="aitag" dir="ltr" style="vertical-align:2px">AI</span></div><div class="mut" style="font-size:12px">מדברים או מקלידים, איך שנוח</div></div></div>
+ return `<div class="chatscr"><div class="top" style="gap:10px;justify-content:space-between"><div class="row" style="gap:10px;justify-content:flex-start"><button class="back" data-a="chatback" aria-label="חזרה" style="color:var(--g)">${IC.back}</button><div><div style="font-weight:800;color:var(--gd)">תכנון בשיחה <span class="aitag" dir="ltr" style="vertical-align:2px">AI</span></div><div class="mut" style="font-size:12px">מדברים או מקלידים, איך שנוח</div></div></div>
  <button class="spk${VV.speakOn?'':' off'}" data-a="chatspk" aria-label="${VV.speakOn?'השתקת הקראה':'הפעלת הקראה'}">${VV.speakOn?VI.spk:VI.spkoff}</button></div>
  <div class="chatwrap"><div class="msgs" aria-live="polite">${msgs}</div>${qr}
  <div class="talk${VV.listening?' listening':VV.speaking?' speaking':''}${vCanMic()||vKbd()?'':' off'}" id="talkBox">
@@ -1661,7 +1667,7 @@ function vChat(){const c=ui.chat;if(!c)return vHow();
   <button class="orb" id="micBtn" aria-label="לחצו והחזיקו כדי לדבר"><i></i><i></i><i></i>${VI.mic}</button>
   <div class="bars" aria-hidden="true" style="color:${VV.listening?'#D6336C':'var(--g)'}"><b></b><b></b><b></b><b></b></div>
   <div class="typerow"><input id="chatIn" placeholder="או הקלידו כאן…" autocomplete="off" enterkeyhint="send" aria-label="התשובה שלך"><button class="cbtn" data-a="chatsend" aria-label="שליחה">${VI.send}</button></div>
- </div></div>`;}
+ </div></div></div>`;}
 Object.assign(A,{
  new(){ui.howOpen=true;render();vAfter()},
  howclose(){ui.howOpen=false;render();vAfter()},
