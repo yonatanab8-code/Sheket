@@ -1563,7 +1563,23 @@ function vReact(ch,c){const d=c.d,out=[];
  return out;}
 function vSend(txt){const c=ui.chat;if(!c||c.busy)return;const raw=vClean(txt!=null?txt:c.input);if(!raw)return;
  c.input='';c.qr=[];c.msgs.push({who:'me',text:raw});c.busy=true;render();vAfter();
- setTimeout(()=>{c.busy=false;vHandle(raw);render();vAfter()},420+Math.min(600,raw.length*8));}
+ const t0=Date.now(),go=()=>{c.busy=false;vHandle(raw);render();vAfter()},wait=420+Math.min(600,raw.length*8);
+ if(['dest','city'].includes(c.stage)&&!vFindPlace(raw)){vGeoAdd(raw,c).finally(()=>setTimeout(go,Math.max(0,wait-(Date.now()-t0))))}else setTimeout(go,wait);}
+const VGEO_SKIP=new Set(['אני','אנחנו','טס','טסה','טסים','טסות','נוסע','נוסעת','נוסעים','נוסעות','רוצה','רוצים','לטוס','לנסוע','השנה','בקרוב','כנראה','חושב','חושבת','חושבים','אולי','עם','המשפחה','משפחה','לחופשה','חופשה','טיול','לטיול','יוצאים','הולכים','מתכננים','קצת','רק','גם','של','כן','בעיר','לעיר','באי','לאי','איזור','באיזור','לאיזור','אזור','באזור']);
+async function vGeoAdd(raw,c){try{
+ if(/(לא יודע|לא יודעת|עוד לא|לא בטוח|לא סגור|אין לי)/.test(raw))return;
+ const w=norm(vPre(raw)).replace(/[!?.,]/g,' ').split(' ').filter(x=>x&&!VGEO_SKIP.has(x)).slice(0,3);if(!w.length)return;
+ const q=w.join(' '),q2=q.replace(/^(ול|וב|ל|ב)(?=[^\s]{2,})/,'');
+ const tries=[...new Set([q2,q])];
+ for(const name of tries){
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),3000);
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=8&format=json&language=he&name='+encodeURIComponent(name),{signal:ctl.signal}).then(x=>x.json()).finally(()=>clearTimeout(tm));
+  const L=(r&&r.results||[]).filter(x=>x.country_code&&CMAP[x.country_code]&&(c.stage!=='city'||!c.d.country||x.country_code===c.d.country));
+  if(!L.length)continue;
+  const g=L.find(x=>/^(PPL|ADM|ISL|AREA|RGN)/.test(x.feature_code||''))||L[0];
+  const base=(vCityList(g.country_code)[0]||{c:{}}).c;
+  CITIES.push({cc:g.country_code,name:name,lat:g.latitude,lon:g.longitude,clim:base.clim||null,geo:true});vlog('geo '+name+' → '+g.name+', '+g.country_code);return}
+}catch(e){vlog('geo err '+(e&&e.message))}}
 function vHandle(raw){const c=ui.chat,d=c.d,t=norm(vPre(raw)).replace(/[!?]/g,'').trim()||raw,st=c.stage;let pre=[],chAll=[];
  const yes=VX.YES.test(t),no=VX.NO.test(t);
  if(st==='summary'){
