@@ -1416,20 +1416,22 @@ function vSR(){return window.SpeechRecognition||window.webkitSpeechRecognition}
 function vCanMic(){return !!(VV.dict||vSR())}
 function vAS(t){try{if(navigator.audioSession){if(navigator.audioSession.type!==t)navigator.audioSession.type=t;vlog('audioSession='+navigator.audioSession.type)}else vlog('no audioSession')}catch(e){vlog('as err '+e.message)}}
 function vReleaseAu(){const a=VV.au;if(!a)return;try{a.pause();a.removeAttribute('src');a.load()}catch(e){}}
+const VQS=new URLSearchParams(location.search);const VCFG={cont:VQS.get('c')!=='0',fresh:VQS.get('f')!=='0',as:VQS.get('as')||'toggle'};
 const VIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function vMicStart(){
  if(VV.listening&&!VV.holding){vMicStop();return}
  vSpeakStop();
  if(VV.dict){VV.listening=true;vMicUI();VV.dict.start().catch(e=>{VV.listening=false;vMicUI();if(e&&e.code==='not_granted')toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')});return}
  const S=vSR();if(!S){toastV('הקלטה לא נתמכת כאן. אפשר להקליד, או להשתמש במיקרופון של המקלדת');return}
- vlog('micStart srOn='+!!VV.srOn+' hadRec='+!!VV.rec+' ios='+VIOS);
- if(!VV.rec){const r=new S();VV.rec=r;r.lang='he-IL';r.interimResults=true;r.continuous=!VIOS;
+ vlog('micStart srOn='+!!VV.srOn+' hadRec='+!!VV.rec+' cfg='+JSON.stringify(VCFG)+' spk='+VV.speakOn);
+ if(VV.rec&&VCFG.fresh){const o=VV.rec;VV.rec=null;VV.srOn=false;o.onresult=o.onend=o.onerror=o.onstart=null;try{o.abort()}catch(e){}}
+ if(!VV.rec){const r=new S();VV.rec=r;r.lang='he-IL';r.interimResults=true;r.continuous=VCFG.cont;
   if(r.addEventListener)['audiostart','speechstart','speechend','audioend'].forEach(ev=>r.addEventListener(ev,()=>vlog('ev '+ev)));
   r.onstart=()=>{VV.srOn=true;vlog('ev start')};
-  r.onresult=e=>{vlog('result '+[...e.results].map(x=>(x.isFinal?'F:':'i:')+x[0].transcript).join('|'));let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(fin){VV.partial='';vAppendInput(fin)}else{VV.partial=part;vShowPartial()}};
-  r.onend=()=>{VV.srOn=false;vlog('end holding='+VV.holding);if(VV.holding){vCommitPartial();try{r.start();return}catch(e){vlog('restart threw '+e.message)}}VV.listening=false;vMicUI();vAutoSend()};
-  r.onerror=e=>{vlog('error '+e.error);if(e.error==='not-allowed'||e.error==='service-not-allowed'){VV.holding=false;VV.listening=false;vMicUI();toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')}}}
- const r=VV.rec;VV.listening=true;vMicUI();vReleaseAu();vAS('play-and-record');
+  r.onresult=e=>{if(VV.rec!==r)return;vlog('result '+[...e.results].map(x=>(x.isFinal?'F:':'i:')+x[0].transcript).join('|'));let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)fin+=x[0].transcript;else part+=x[0].transcript}if(fin){VV.partial='';vAppendInput(fin)}else{VV.partial=part;vShowPartial()}};
+  r.onend=()=>{if(VV.rec!==r)return;VV.srOn=false;vlog('end holding='+VV.holding);if(VV.holding){vCommitPartial();try{r.start();return}catch(e){vlog('restart threw '+e.message)}}VV.listening=false;vMicUI();vAutoSend()};
+  r.onerror=e=>{if(VV.rec!==r)return;vlog('error '+e.error);if(e.error==='not-allowed'||e.error==='service-not-allowed'){VV.holding=false;VV.listening=false;vMicUI();toastV('אין הרשאה למיקרופון. אפשר להקליד 🙂')}}}
+ const r=VV.rec;VV.listening=true;vMicUI();vReleaseAu();if(VCFG.as==='toggle')vAS('auto');else if(VCFG.as==='par')vAS('play-and-record');
  if(VV.srOn){vlog('already running');return}
  try{r.start();vlog('start() ok')}catch(e){vlog('start() threw '+e.message)}}
 const VDBG=/[?&]debug=1/.test(location.search);const VLOG=[];
@@ -1459,7 +1461,7 @@ function vSayText(t){return vStrip(String(t).replace(/\n+/g,'. ').replace(/[\u20
 function vHeVoice(){try{const vs=speechSynthesis.getVoices();return vs.find(v=>/^he(-|_|$)|^iw/i.test(v.lang)&&/carmit|כרמית|google/i.test(v.name))||vs.find(v=>/^he(-|_|$)|^iw/i.test(v.lang))||null}catch(e){return null}}
 try{if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener('voiceschanged',()=>{VV.heVoice=vHeVoice()})}}catch(e){}
 function vPlay(ks){vSpeakStop();const a=VV.au||(VV.au=Object.assign(new Audio(),{playsInline:true,preload:'auto'}));const id=VV.qid;let i=0;
- const nx=()=>{if(id!==VV.qid)return;if(i>=ks.length){VV.speaking=false;vMicUI();return}a.src=VCLIP_BASE+ks[i++]+'.mp3';VV.speaking=true;vMicUI();const p=a.play();if(p&&p.catch)p.catch(()=>{if(id===VV.qid){VV.speaking=false;vMicUI()}})};
+ const nx=()=>{if(id!==VV.qid)return;if(i>=ks.length){VV.speaking=false;vMicUI();return}a.src=VCLIP_BASE+ks[i++]+'.mp3';if(VCFG.as==='toggle')vAS('playback');VV.speaking=true;vMicUI();const p=a.play();if(p&&p.catch)p.catch(()=>{if(id===VV.qid){VV.speaking=false;vMicUI()}})};
  a.onended=()=>{if(id===VV.qid)setTimeout(nx,140)};a.onerror=()=>{if(id===VV.qid)nx()};nx();}
 function vSpeak(text,keys){if(!VV.speakOn)return;const ks=(keys||[]).filter(k=>VCK.has(k));if(ks.length){vPlay(ks);return}const s=vSayText(text);if(!s)return;VV.lastSpoken=s;
  const hv=VV.heVoice||vHeVoice();
@@ -1659,7 +1661,7 @@ Object.assign(A,{
  new(){ui.howOpen=true;render();vAfter()},
  howclose(){ui.howOpen=false;render();vAfter()},
  formstart(){ui.howOpen=false;ui.draft=newDraft();ui.step=0;ui.editing=false;ui.geo={q:'',res:[]};go('wiz')},
- chatstart(){ui.howOpen=false;vAS('play-and-record');vUnmute();vVoiceInit();ui.chat=vNewChat();const q=VQ.name();vBot(q.t,q.q,null,['q_name']);go('chat');vAfter();setTimeout(()=>{const el=document.getElementById('chatIn');if(el&&!vCanMic())el.focus()},400)},
+ chatstart(){ui.howOpen=false;if(VCFG.as==='par')vAS('play-and-record');vUnmute();vVoiceInit();ui.chat=vNewChat();const q=VQ.name();vBot(q.t,q.q,null,['q_name']);go('chat');vAfter();setTimeout(()=>{const el=document.getElementById('chatIn');if(el&&!vCanMic())el.focus()},400)},
  chatback(){vSpeakStop();vMicStop();vAS('auto');vUnmuteStop();ui.chat=null;ui.howOpen=true;go('home')},
  chatsend(){vUnmute();vSend()},
  chatqr(b){const c=ui.chat;const q=c&&c.qr[+b.dataset.i];if(!q)return;if(/יאללה, לרשימה/.test(q)&&c.stage==='summary'){vBuild();return}vSend(q.replace(' ✓',''))},
