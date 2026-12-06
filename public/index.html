@@ -913,12 +913,20 @@ function searchPlaces(q,cc){const n=norm(q),out=[];
  CITIES.forEach((ci,i)=>{if(cc&&ci.cc!==cc)return;const sc=n?score(n,[ci.name]):(cc?1:0);if(sc)out.push({type:'city',i,name:ci.name,cc:ci.cc,s:sc})});
  out.sort((a,b)=>b.s-a.s||a.name.localeCompare(b.name,'he'));return out.slice(0,cc?40:12);}
 const cityCount=cc=>CITIES.filter(c=>c.cc===cc).length;
-function geoList(g){if(!g.res.length)return g.q.trim()?'<div class="mut" style="font-size:13px">לא מצאנו ברשימה. נסו כתיב אחר, או המשיכו עם מה שהקלדתם.</div>':'';
- return `<div class="card" role="listbox" style="max-height:340px;overflow:auto">${g.res.map((r,i)=>`<button class="item" style="width:100%;border:0;background:none;text-align:start" data-a="pickres" data-i="${i}" role="option"><span class="iname"><b>${esc(r.name)}</b><small>${r.type==='country'?`מדינה · ${cityCount(r.cc)?cityCount(r.cc)+' יעדים ברשימה':'אין יעדים שמורים'}`:'עיר · '+esc((CMAP[r.cc]||{}).name||'')}</small></span></button>`).join('')}</div>`;}
+function geoList(g){if(!g.res.length)return g.q.trim()?(g.loading?'<div class="mut" style="font-size:13px">מחפשים…</div>':'<div class="mut" style="font-size:13px">לא מצאנו. נסו כתיב אחר, או המשיכו עם מה שהקלדתם.</div>'):'';
+ return `<div class="card" role="listbox" style="max-height:340px;overflow:auto">${g.res.map((r,i)=>`<button class="item" style="width:100%;border:0;background:none;text-align:start" data-a="pickres" data-i="${i}" role="option"><span class="iname"><b>${esc(r.name)}</b><small>${r.type==='country'?`מדינה · ${cityCount(r.cc)?cityCount(r.cc)+' יעדים ברשימה':'אין יעדים שמורים'}`:'עיר · '+(r.sub?esc(r.sub)+', ':'')+esc((CMAP[r.cc]||{}).name||'')}</small></span></button>`).join('')}</div>`;}
+async function geoFetch(q,cc){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),3500);
+ try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=10&format=json&language=he&name='+encodeURIComponent(q),{signal:ctl.signal}).then(x=>x.json());
+  return (r&&r.results||[]).filter(x=>x.country_code&&CMAP[x.country_code]&&(!cc||x.country_code===cc)&&/^(PPL|ADM|ISL|AREA|RGN|LK|MT|PRK|RSRT|BCH|VAL)/.test(x.feature_code||'PPL'))}catch(e){return[]}finally{clearTimeout(tm)}}
 function onGeo(kind,val){const g=ui.geo;g.q=val;g.res=(val.trim()||ui.draft.country)?searchPlaces(val,ui.draft.country):[];
  const ex=g.res.filter(r=>r.s>=4);if(ex.length===1&&norm(val)===norm(ex[0].name)){pickRes(ex[0]);return}
+ clearTimeout(ui.geoT);g.loading=false;const q=val.trim();
+ if(q.length>=2){g.loading=true;ui.geoT=setTimeout(async()=>{const cc=ui.draft.country,L=await geoFetch(q,cc);if(ui.geo!==g||g.q!==val)return;g.loading=false;
+  const have=new Set(g.res.map(r=>norm(r.name)+'|'+r.cc));let added=0;
+  for(const x of L){const k=norm(x.name)+'|'+x.country_code;if(have.has(k)||added>=6)continue;have.add(k);added++;g.res.push({type:'geo',name:x.name,cc:x.country_code,lat:x.latitude,lon:x.longitude,sub:x.admin1&&x.admin1!==x.name?x.admin1:'',s:0})}
+  render();refocus('geo')},450)}
  render();refocus('geo');}
-function pickRes(r){const d=ui.draft;ui.geo={q:'',res:[]};ui.err='';
+function pickRes(r){const d=ui.draft;clearTimeout(ui.geoT);if(r.type==='geo'){let i=CITIES.findIndex(c=>c.name===r.name&&c.cc===r.cc);if(i<0){const base=(vCityList(r.cc)[0]||{c:{}}).c;CITIES.push({cc:r.cc,name:r.name,lat:r.lat,lon:r.lon,clim:base.clim||null,geo:true});i=CITIES.length-1}r={type:'city',i,name:r.name,cc:r.cc}}ui.geo={q:'',res:[]};ui.err='';
  if(r.type==='country'){d.country=r.cc;d.loc=null;d.hood=null;ui.geo.res=searchPlaces('',r.cc);render();refocus('geo');return}
  const c=CITIES[r.i];d.country=c.cc;d.loc={name:c.name,cc:c.cc,country:CMAP[c.cc].name,lat:c.lat,lon:c.lon,clim:c.clim};d.hood=null;d.dest=c.name;d.abroad=c.cc!=='IL';render();}
 function refocus(kind){const el=app.querySelector(`[data-geo="${kind}"]`);if(el){el.focus();const n=el.value.length;try{el.setSelectionRange(n,n)}catch(e){}}}
