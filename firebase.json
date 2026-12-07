@@ -18,6 +18,24 @@
         ]
       },
       {
+        "source": "**/*.@(mp4|jpg|jpeg|webp)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=2592000"
+          }
+        ]
+      },
+      {
+        "source": "/stats.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=86400"
+          }
+        ]
+      },
+      {
         "source": "**/*.@(png|svg|webmanifest)",
         "headers": [
           {

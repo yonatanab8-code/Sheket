@@ -21,6 +21,5 @@ var acc=+g(S,'sk-u')||0,since=document.visibilityState==='visible'?Date.now():0,
 function tot(){return acc+(since?Math.round((Date.now()-since)/1000):0)}
 function flush(){var u=tot();if(u!==sent&&u>0){sent=u;send({t:'e',u:String(u)})}}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'){acc=tot();since=0;p(S,'sk-u',String(acc));p(S,'sk-l',String(Date.now()));flush()}else{since=Date.now();p(S,'sk-l',String(Date.now()))}});
-setInterval(function(){if(document.visibilityState==='visible')flush()},60000);
 addEventListener('pagehide',function(){acc=tot();since=document.visibilityState==='visible'?Date.now():0;p(S,'sk-u',String(acc));p(S,'sk-l',String(Date.now()));flush()});
 }catch(e){}})();

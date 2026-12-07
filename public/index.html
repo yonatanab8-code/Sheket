@@ -933,7 +933,10 @@ function refocus(kind){const el=app.querySelector(`[data-geo="${kind}"]`);if(el)
 const DV='weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max';
 function putWx(j,out,y){const d=j&&j.daily;if(!d||!d.time)throw new Error('wx');
  d.time.forEach((tm,i)=>{const k=y?String(+tm.slice(0,4)+y)+tm.slice(4):tm;out[k]={max:d.temperature_2m_max[i],min:d.temperature_2m_min[i],pr:d.precipitation_sum[i],sn:d.snowfall_sum[i],wind:d.wind_speed_10m_max[i],prob:d.precipitation_probability_max?d.precipitation_probability_max[i]:null,code:d.weather_code[i],est:!!y}})}
-async function fetchWx(t){
+async function fetchWx(t){const p=t.loc||{},k='sk-wx:'+(+p.lat).toFixed(2)+','+(+p.lon).toFixed(2)+','+t.date+','+t.nights;
+ try{const c=JSON.parse(localStorage.getItem(k)||'null');if(c&&Date.now()-c.t<3*3600e3)return c.v}catch(e){}
+ const v=await fetchWx0(t);try{localStorage.setItem(k,JSON.stringify({t:Date.now(),v}));Object.keys(localStorage).filter(x=>x.startsWith('sk-wx:')).slice(0,-30).forEach(x=>localStorage.removeItem(x))}catch(e){}return v}
+async function fetchWx0(t){
  const p=t.loc,start=t.date,end=addD(start,t.nights),today=todayS(),fcEnd=addD(today,15),out={},src=[],q=`latitude=${p.lat}&longitude=${p.lon}&timezone=auto`;
  if(start<=fcEnd&&end>=today){const a=start<today?today:start,b=end>fcEnd?fcEnd:end;
   const r=await fetch(`https://api.open-meteo.com/v1/forecast?${q}&daily=${DV},precipitation_probability_max&start_date=${a}&end_date=${b}`);if(!r.ok)throw new Error('fc');putWx(await r.json(),out,0);src.push('forecast')}
