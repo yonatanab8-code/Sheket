@@ -1,6 +1,9 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Sheket relay</title></head><body><script>
 // Hands Sheket's own social images to the page that embeds this one (used to schedule posts in Meta Business Suite).
-(async()=>{const q=new URLSearchParams(location.search).get('f')||'';const names=q.split(',').filter(n=>/^[\w.-]+\.(jpg|jpeg|png|mp4)$/i.test(n)).slice(0,10);const out=[];
-for(const n of names){const r=await fetch('/social/'+n);if(r.ok)out.push({name:n,blob:await r.blob()})}
+// f= names under /social/ ; u= ids of files in Sheket's Higgsfield media library (that host only).
+(async()=>{const p=new URLSearchParams(location.search);const list=[];
+for(const n of (p.get('f')||'').split(',').filter(n=>/^[\w.-]+\.(jpg|jpeg|png|mp4)$/i.test(n)))list.push({name:n,url:'/social/'+n});
+for(const n of (p.get('u')||'').split(',').filter(n=>/^[0-9a-f-]{36}\.(jpg|jpeg|png|mp4)$/i.test(n)))list.push({name:n,url:'https://d2ol7oe51mr4n9.cloudfront.net/user_30Y7vDYStTtLIkWJKQVqIsENJ7X/'+n});
+const out=[];for(const it of list.slice(0,10)){const r=await fetch(it.url);if(r.ok)out.push({name:it.name,blob:await r.blob()})}
 parent.postMessage({sheket:true,files:out},'*');})();
 </script></body></html>
